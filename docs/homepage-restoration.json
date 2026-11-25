@@ -1,0 +1,16 @@
+{
+  "index.DnJ5xLaK.css": true,
+  "index.CQ0ApTUm.css": true,
+  "restored": [
+    "原版首页结构和样式",
+    "原版六件作品螺旋展示和点击跳转",
+    "原版材质与四元数控件",
+    "原版页首页尾和手机菜单结构"
+  ],
+  "preserved": [
+    "3D C",
+    "CLAIER-張",
+    "用户作品和资料"
+  ],
+  "fixed": "本地 portfolio 图片不再转换成不存在的 cms-media 地址"
+}

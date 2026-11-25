@@ -1,0 +1,130 @@
+{
+  "file_count": 660,
+  "page_count": 43,
+  "total_bytes": 57666972,
+  "integrity_failures": [],
+  "page_http_failures": [],
+  "missing_static_references": [
+    {
+      "page": "https://alche.studio/works/news/",
+      "target": "https://alche.studio/404",
+      "tag": "link"
+    },
+    {
+      "page": "https://alche.studio/works/news/",
+      "target": "https://alche.studio/404",
+      "tag": "a"
+    },
+    {
+      "page": "https://alche.studio/works/webspace/",
+      "target": "https://alche.studio/404",
+      "tag": "link"
+    },
+    {
+      "page": "https://alche.studio/works/webspace/",
+      "target": "https://alche.studio/404",
+      "tag": "a"
+    }
+  ],
+  "browser": [
+    {
+      "name": "home",
+      "path": "/",
+      "status": 200,
+      "errors": [],
+      "title": "Alche, Inc",
+      "images": 4,
+      "brokenImages": [],
+      "canvasCount": 3,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "name": "work",
+      "path": "/works/detail/8ekyy7vviu/",
+      "status": 200,
+      "errors": [],
+      "title": "WEAR GO LAND | Alche, Inc",
+      "images": 29,
+      "brokenImages": [],
+      "canvasCount": 3,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "name": "about",
+      "path": "/about/",
+      "status": 200,
+      "errors": [],
+      "title": "ABOUT | Alche, Inc",
+      "images": 43,
+      "brokenImages": [],
+      "canvasCount": 3,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "name": "stellla",
+      "path": "/stellla/",
+      "status": 200,
+      "errors": [],
+      "title": "stellla | Alche, Inc",
+      "images": 29,
+      "brokenImages": [],
+      "canvasCount": 3,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "name": "news",
+      "path": "/news/",
+      "status": 200,
+      "errors": [],
+      "title": "NEWS | Alche, Inc",
+      "images": 2,
+      "brokenImages": [],
+      "canvasCount": 3,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "name": "contact",
+      "path": "/contact/",
+      "status": 200,
+      "errors": [],
+      "title": "CONTACT | Alche, Inc",
+      "images": 1,
+      "brokenImages": [],
+      "canvasCount": 3,
+      "bodyWidth": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "name": "mobile",
+      "path": "/works/detail/8ekyy7vviu/",
+      "status": 200,
+      "errors": [],
+      "title": "WEAR GO LAND | Alche, Inc",
+      "images": 29,
+      "brokenImages": [],
+      "canvasCount": 3,
+      "bodyWidth": 390,
+      "viewportWidth": 390
+    }
+  ],
+  "local_resource_errors": [],
+  "external_dependencies": [
+    "https://speakerdeck.com/player/818f2ce6225144deb95fc599f4aae841",
+    "https://use.typekit.net/ukr2yqt.js",
+    "https://www.youtube.com/embed/3j2-8R7scY4?rel=0"
+  ],
+  "internal_navigation": {
+    "url": "http://127.0.0.1:18762/about/",
+    "title": "ABOUT | Alche, Inc"
+  },
+  "video_range": {
+    "status": 206,
+    "length": 1024,
+    "content_range": "bytes 0-1023/12159038"
+  }
+}

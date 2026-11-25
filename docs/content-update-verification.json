@@ -1,0 +1,22 @@
+{
+  "category_counts": {
+    "品牌企划": 7,
+    "项目与策划": 4,
+    "空间与商业规划": 2,
+    "程序开发": 6
+  },
+  "qitanhe_designs_separate": true,
+  "food_photo_count": 20,
+  "removed": [
+    "catering-training",
+    "delegation-reception",
+    "mohe-jalinda",
+    "shenghe-garden"
+  ],
+  "footer_wordmark": "CLAIER-張",
+  "pdf_pages": {
+    "brand_design": 37,
+    "space_planning": 47
+  },
+  "one_document_per_case": true
+}

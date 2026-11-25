@@ -1,0 +1,82 @@
+{
+  "projects": 19,
+  "gallery_images": 200,
+  "cases": [
+    {
+      "slug": "qitanhe",
+      "gallery_images": 9
+    },
+    {
+      "slug": "qitanhe-brand-culture",
+      "gallery_images": 12
+    },
+    {
+      "slug": "qitanhe-food-planning",
+      "gallery_images": 20
+    },
+    {
+      "slug": "qitanhe-brand-design",
+      "gallery_images": 12
+    },
+    {
+      "slug": "qitanhe-space-planning",
+      "gallery_images": 12
+    },
+    {
+      "slug": "yangxu",
+      "gallery_images": 13
+    },
+    {
+      "slug": "tongkee-hong",
+      "gallery_images": 12
+    },
+    {
+      "slug": "yadingtian",
+      "gallery_images": 10
+    },
+    {
+      "slug": "xiyapai",
+      "gallery_images": 12
+    },
+    {
+      "slug": "gaoclub",
+      "gallery_images": 10
+    },
+    {
+      "slug": "hainan-creative-week",
+      "gallery_images": 12
+    },
+    {
+      "slug": "amer-harbin",
+      "gallery_images": 12
+    },
+    {
+      "slug": "amer-huizhou",
+      "gallery_images": 12
+    },
+    {
+      "slug": "admissions-companion",
+      "gallery_images": 13
+    },
+    {
+      "slug": "smart-learning",
+      "gallery_images": 13
+    },
+    {
+      "slug": "wukong-club",
+      "gallery_images": 5
+    },
+    {
+      "slug": "ai-workspaces",
+      "gallery_images": 5
+    },
+    {
+      "slug": "panorama-workspace",
+      "gallery_images": 3
+    },
+    {
+      "slug": "aihub",
+      "gallery_images": 3
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "one_document_per_case": true,
+  "projects": 19,
+  "cases": [
+    {
+      "slug": "qitanhe",
+      "title": "七炭河｜品牌 VIS 方案",
+      "source_document": {
+        "id": "D06",
+        "name": "七炭河 品牌VIS方案.pdf"
+      },
+      "gallery_images": 9
+    },
+    {
+      "slug": "qitanhe-brand-culture",
+      "title": "七炭河｜品牌文化规划方案",
+      "source_document": {
+        "id": "D16",
+        "name": "七炭河 品牌文化规划方案.pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "qitanhe-food-planning",
+      "title": "七炭河｜菜品策划",
+      "source_document": {
+        "id": "D25",
+        "name": "301照片.pdf"
+      },
+      "gallery_images": 20
+    },
+    {
+      "slug": "qitanhe-brand-design",
+      "title": "七炭河｜品牌设计方案",
+      "source_document": {
+        "id": "D18",
+        "name": "QITANHE七炭河烧烤品牌设计5.pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "qitanhe-space-planning",
+      "title": "七炭河｜空间规划方案",
+      "source_document": {
+        "id": "D05",
+        "name": "七炭河 空间规划方案.pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "yangxu",
+      "title": "羊序｜炭火烧烤酒场企划",
+      "source_document": {
+        "id": "D03",
+        "name": "羊序_项目企划书_V6.2_日式部位宣传图版.pdf"
+      },
+      "gallery_images": 13
+    },
+    {
+      "slug": "tongkee-hong",
+      "title": "烫记 × 泓｜双层餐饮品牌企划",
+      "source_document": {
+        "id": "D04",
+        "name": "燙記 × 泓 双层餐饮项目企划书.pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "yadingtian",
+      "title": "鸭鼎天｜品牌 IP 与视觉应用",
+      "source_document": {
+        "id": "D07",
+        "name": "鸭鼎天 品牌VIS方案.pdf"
+      },
+      "gallery_images": 10
+    },
+    {
+      "slug": "xiyapai",
+      "title": "喜鸭派｜品牌定位与产品沟通",
+      "source_document": {
+        "id": "D15",
+        "name": "喜鸭派品牌手册（2024.07）(2).pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "gaoclub",
+      "title": "高朋会｜会员旅行服务企划",
+      "source_document": {
+        "id": "D08",
+        "name": "高朋会项目策划案（初稿）.pdf"
+      },
+      "gallery_images": 10
+    },
+    {
+      "slug": "hainan-creative-week",
+      "title": "2021 海南国际文创周｜活动策划",
+      "source_document": {
+        "id": "D09",
+        "name": "2021海南文创周介绍（0816版）.pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "amer-harbin",
+      "title": "正威哈尔滨｜投产与启动仪式",
+      "source_document": {
+        "id": "D11",
+        "name": "正威哈尔滨新一代技术材料产业园投产仪式-7.17(1).pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "amer-huizhou",
+      "title": "正威惠州｜投产暨二期启动仪式",
+      "source_document": {
+        "id": "D20",
+        "name": "正威惠州高端铜加工项目投产暨二期项目启动仪式.pdf"
+      },
+      "gallery_images": 12
+    },
+    {
+      "slug": "admissions-companion",
+      "title": "提前招宝典｜备考与报考平台",
+      "source_document": {
+        "id": "D01",
+        "name": "提前招宝典-项目介绍-第22页修订版.pptx"
+      },
+      "gallery_images": 13
+    },
+    {
+      "slug": "smart-learning",
+      "title": "提招智慧学｜学习与教学工作台",
+      "source_document": {
+        "id": "D02",
+        "name": "提招智慧学-产品功能简介.pptx"
+      },
+      "gallery_images": 13
+    },
+    {
+      "slug": "wukong-club",
+      "title": "悟空会｜会所服务与会员 App",
+      "source_document": null,
+      "gallery_images": 5
+    },
+    {
+      "slug": "ai-workspaces",
+      "title": "多 AI 工作台",
+      "source_document": null,
+      "gallery_images": 5
+    },
+    {
+      "slug": "panorama-workspace",
+      "title": "全景工作台",
+      "source_document": null,
+      "gallery_images": 3
+    },
+    {
+      "slug": "aihub",
+      "title": "AIHUB｜测试版",
+      "source_document": null,
+      "gallery_images": 3
+    }
+  ]
+}

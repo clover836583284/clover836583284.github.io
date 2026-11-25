@@ -1,0 +1,254 @@
+[
+  {
+    "route": "/",
+    "source": "src/pages/index.html"
+  },
+  {
+    "route": "/404/",
+    "source": "src/pages/404/index.html"
+  },
+  {
+    "route": "/about/",
+    "source": "src/pages/about/index.html"
+  },
+  {
+    "route": "/contact/",
+    "source": "src/pages/contact/index.html"
+  },
+  {
+    "route": "/license/",
+    "source": "src/pages/license/index.html"
+  },
+  {
+    "route": "/work/",
+    "source": "src/pages/work/index.html"
+  },
+  {
+    "route": "/works/",
+    "source": "src/pages/works/index.html"
+  },
+  {
+    "route": "/projects/admissions-companion/",
+    "source": "src/pages/projects/admissions-companion/index.html"
+  },
+  {
+    "route": "/projects/ai-workspaces/",
+    "source": "src/pages/projects/ai-workspaces/index.html"
+  },
+  {
+    "route": "/projects/aihub/",
+    "source": "src/pages/projects/aihub/index.html"
+  },
+  {
+    "route": "/projects/amer-harbin/",
+    "source": "src/pages/projects/amer-harbin/index.html"
+  },
+  {
+    "route": "/projects/amer-huizhou/",
+    "source": "src/pages/projects/amer-huizhou/index.html"
+  },
+  {
+    "route": "/projects/brand-narrative/",
+    "source": "src/pages/projects/brand-narrative/index.html"
+  },
+  {
+    "route": "/projects/catering-training/",
+    "source": "src/pages/projects/catering-training/index.html"
+  },
+  {
+    "route": "/projects/city-encounters/",
+    "source": "src/pages/projects/city-encounters/index.html"
+  },
+  {
+    "route": "/projects/community-gathering/",
+    "source": "src/pages/projects/community-gathering/index.html"
+  },
+  {
+    "route": "/projects/curatorial-notes/",
+    "source": "src/pages/projects/curatorial-notes/index.html"
+  },
+  {
+    "route": "/projects/delegation-reception/",
+    "source": "src/pages/projects/delegation-reception/index.html"
+  },
+  {
+    "route": "/projects/gaoclub/",
+    "source": "src/pages/projects/gaoclub/index.html"
+  },
+  {
+    "route": "/projects/hainan-creative-week/",
+    "source": "src/pages/projects/hainan-creative-week/index.html"
+  },
+  {
+    "route": "/projects/interactive-tools/",
+    "source": "src/pages/projects/interactive-tools/index.html"
+  },
+  {
+    "route": "/projects/live-resonance/",
+    "source": "src/pages/projects/live-resonance/index.html"
+  },
+  {
+    "route": "/projects/mohe-jalinda/",
+    "source": "src/pages/projects/mohe-jalinda/index.html"
+  },
+  {
+    "route": "/projects/panorama-workspace/",
+    "source": "src/pages/projects/panorama-workspace/index.html"
+  },
+  {
+    "route": "/projects/qitanhe/",
+    "source": "src/pages/projects/qitanhe/index.html"
+  },
+  {
+    "route": "/projects/qitanhe-brand-design/",
+    "source": "src/pages/projects/qitanhe-brand-design/index.html"
+  },
+  {
+    "route": "/projects/qitanhe-food-planning/",
+    "source": "src/pages/projects/qitanhe-food-planning/index.html"
+  },
+  {
+    "route": "/projects/qitanhe-space-planning/",
+    "source": "src/pages/projects/qitanhe-space-planning/index.html"
+  },
+  {
+    "route": "/projects/shenghe-garden/",
+    "source": "src/pages/projects/shenghe-garden/index.html"
+  },
+  {
+    "route": "/projects/smart-learning/",
+    "source": "src/pages/projects/smart-learning/index.html"
+  },
+  {
+    "route": "/projects/spatial-dialogue/",
+    "source": "src/pages/projects/spatial-dialogue/index.html"
+  },
+  {
+    "route": "/projects/tongkee-hong/",
+    "source": "src/pages/projects/tongkee-hong/index.html"
+  },
+  {
+    "route": "/projects/wukong-club/",
+    "source": "src/pages/projects/wukong-club/index.html"
+  },
+  {
+    "route": "/projects/xiyapai/",
+    "source": "src/pages/projects/xiyapai/index.html"
+  },
+  {
+    "route": "/projects/yadingtian/",
+    "source": "src/pages/projects/yadingtian/index.html"
+  },
+  {
+    "route": "/projects/yangxu/",
+    "source": "src/pages/projects/yangxu/index.html"
+  },
+  {
+    "route": "/works/brand/",
+    "source": "src/pages/works/brand/index.html"
+  },
+  {
+    "route": "/works/development/",
+    "source": "src/pages/works/development/index.html"
+  },
+  {
+    "route": "/works/events/",
+    "source": "src/pages/works/events/index.html"
+  },
+  {
+    "route": "/works/operations/",
+    "source": "src/pages/works/operations/index.html"
+  },
+  {
+    "route": "/works/space/",
+    "source": "src/pages/works/space/index.html"
+  },
+  {
+    "route": "/works/detail/admissions-companion/",
+    "source": "src/pages/works/detail/admissions-companion/index.html"
+  },
+  {
+    "route": "/works/detail/ai-workspaces/",
+    "source": "src/pages/works/detail/ai-workspaces/index.html"
+  },
+  {
+    "route": "/works/detail/aihub/",
+    "source": "src/pages/works/detail/aihub/index.html"
+  },
+  {
+    "route": "/works/detail/amer-harbin/",
+    "source": "src/pages/works/detail/amer-harbin/index.html"
+  },
+  {
+    "route": "/works/detail/amer-huizhou/",
+    "source": "src/pages/works/detail/amer-huizhou/index.html"
+  },
+  {
+    "route": "/works/detail/catering-training/",
+    "source": "src/pages/works/detail/catering-training/index.html"
+  },
+  {
+    "route": "/works/detail/delegation-reception/",
+    "source": "src/pages/works/detail/delegation-reception/index.html"
+  },
+  {
+    "route": "/works/detail/gaoclub/",
+    "source": "src/pages/works/detail/gaoclub/index.html"
+  },
+  {
+    "route": "/works/detail/hainan-creative-week/",
+    "source": "src/pages/works/detail/hainan-creative-week/index.html"
+  },
+  {
+    "route": "/works/detail/mohe-jalinda/",
+    "source": "src/pages/works/detail/mohe-jalinda/index.html"
+  },
+  {
+    "route": "/works/detail/panorama-workspace/",
+    "source": "src/pages/works/detail/panorama-workspace/index.html"
+  },
+  {
+    "route": "/works/detail/qitanhe/",
+    "source": "src/pages/works/detail/qitanhe/index.html"
+  },
+  {
+    "route": "/works/detail/qitanhe-brand-design/",
+    "source": "src/pages/works/detail/qitanhe-brand-design/index.html"
+  },
+  {
+    "route": "/works/detail/qitanhe-food-planning/",
+    "source": "src/pages/works/detail/qitanhe-food-planning/index.html"
+  },
+  {
+    "route": "/works/detail/qitanhe-space-planning/",
+    "source": "src/pages/works/detail/qitanhe-space-planning/index.html"
+  },
+  {
+    "route": "/works/detail/shenghe-garden/",
+    "source": "src/pages/works/detail/shenghe-garden/index.html"
+  },
+  {
+    "route": "/works/detail/smart-learning/",
+    "source": "src/pages/works/detail/smart-learning/index.html"
+  },
+  {
+    "route": "/works/detail/tongkee-hong/",
+    "source": "src/pages/works/detail/tongkee-hong/index.html"
+  },
+  {
+    "route": "/works/detail/wukong-club/",
+    "source": "src/pages/works/detail/wukong-club/index.html"
+  },
+  {
+    "route": "/works/detail/xiyapai/",
+    "source": "src/pages/works/detail/xiyapai/index.html"
+  },
+  {
+    "route": "/works/detail/yadingtian/",
+    "source": "src/pages/works/detail/yadingtian/index.html"
+  },
+  {
+    "route": "/works/detail/yangxu/",
+    "source": "src/pages/works/detail/yangxu/index.html"
+  }
+]

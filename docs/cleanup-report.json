@@ -1,0 +1,23 @@
+{
+  "kept_versions": [
+    "alche-public-source",
+    "alche-editable"
+  ],
+  "original_archive_unchanged": true,
+  "final_code_files_unchanged": 999,
+  "routes_verified": 27,
+  "case_count": 19,
+  "removed": [
+    "旧可编辑压缩包",
+    "CLAIER-display-design-v2",
+    "CLAIER-portfolio-review",
+    "CLAIER-作品審閱包.zip",
+    "历史预览截图",
+    "中间版本备份",
+    "临时生成与修复脚本",
+    "临时工具与缓存",
+    "过时验证文档"
+  ],
+  "retained_active_log": "work/dev.log",
+  "personal_biography": "docs/个人简介_管理岗位整合.md"
+}

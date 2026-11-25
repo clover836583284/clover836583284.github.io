@@ -1,0 +1,15 @@
+{
+  "http_routes": 27,
+  "failures": [],
+  "original_works_list": true,
+  "original_detail_slider": true,
+  "home_spiral_slots": 6,
+  "case_count": 19,
+  "distinct_images": 221,
+  "new_modal_removed": true,
+  "native_home_structure": true,
+  "native_home_styles_except_personal_intro": true,
+  "spiral_images_http_verified": 6,
+  "local_texture_paths_preserved": true,
+  "one_document_per_case_verified": true
+}

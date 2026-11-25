@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "src/styles/custom.css",
+      "rebuilt": true,
+      "affected_urls": [
+        "/custom.css"
+      ]
+    },
+    {
+      "check": "src/components/Header.html",
+      "rebuilt": true,
+      "affected_urls": [
+        "/",
+        "/works/detail/8ekyy7vviu/"
+      ]
+    },
+    {
+      "check": "all editable routes return HTML with resolved includes",
+      "count": 40
+    },
+    {
+      "check": "video byte-range request",
+      "status": 206,
+      "bytes": 1024
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+/* Personal introduction in the original homepage News position. */
+.News__newsArea.claier-intro {
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  right: 16px;
+  text-shadow: 0 2px 15px #000;
+}
+.claier-intro .claier-kicker {
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: .09em;
+  color: #c5ff78;
+}
+.claier-intro h1 {
+  font-size: clamp(26px, 2.5vw, 40px);
+  line-height: 1.55;
+  font-weight: 500;
+  letter-spacing: .02em;
+  margin: 18px 0 20px;
+}
+.claier-intro .claier-services {
+  line-height: 1.9;
+  font-size: 16px;
+  color: #dddde5;
+}
+.claier-intro .claier-text-link {
+  display: inline-block;
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 0 7px;
+  border-bottom: 1px solid currentColor;
+  margin-top: 16px;
+}
+.claier-intro .claier-text-link:hover { color: #c5ff78; }
+@media (max-width: 768px) {
+  .News__newsArea.claier-intro {
+    width: 82vw;
+    max-width: none;
+    right: auto;
+  }
+  .claier-intro h1 { font-size: 26px; }
+}
