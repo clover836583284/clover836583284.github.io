@@ -1,0 +1,39 @@
+{
+  "website": "https://claier-zhang-portfolio.aware-pear-9948.chatgpt.site",
+  "website_access": "public",
+  "repository": "https://github.com/clover836583284/claier-portfolio",
+  "repository_visibility": "private",
+  "project_id": "appgprj_6b06849494748191b613746a9cfbad6a",
+  "version_id": "appgprj_6b06849494748191b613746a9cfbad6a~appgver_e9da92333d4c81919164b5e5baf7aff3",
+  "deployment_id": "appgdep_6b068ab4454c8191961dce9bbd1a0151",
+  "status": "succeeded",
+  "hosting_commit": "33f1687d89fbd43ee15005fd26966d7880565fbb",
+  "github_initial_commit": "af78a2589fce8eceedc3d9ea6a57810b7a496365",
+  "file_comparison": {
+    "checked": 1016,
+    "differences": [
+      "public\\portfolio\\documents\\qitanhe-brand-design.pdf",
+      "public\\portfolio\\documents\\qitanhe-space-planning.pdf"
+    ]
+  },
+  "pdf_verification": [
+    {
+      "file": "qitanhe-brand-design.pdf",
+      "pages": 37,
+      "original_bytes": 43650157,
+      "web_bytes": 12150487,
+      "text_preserved": true
+    },
+    {
+      "file": "qitanhe-space-planning.pdf",
+      "pages": 47,
+      "original_bytes": 130182597,
+      "web_bytes": 20572520,
+      "text_preserved": true
+    }
+  ],
+  "original_pdfs": "Git LFS; full original bytes preserved in the private GitHub repository",
+  "hosting_checkout": "work/sites-deploy",
+  "github_checkout": "work/github-upload",
+  "editable_source": "outputs/alche-editable"
+}

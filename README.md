@@ -1,6 +1,6 @@
 # CLAIER-張 个人作品集
 
-保留原网站首页结构、背景着色器、滚动相机、六件作品螺旋展示与页面转场；用个人作品替换原有图片和文字位置。品牌为 CLAIER-張，中央模型为 3D C。当前版本为本机预览，未对外发布。
+保留原网站首页结构、背景着色器、滚动相机、六件作品螺旋展示与页面转场；用个人作品替换原有图片和文字位置。品牌为 CLAIER-張，中央模型为 3D C。网站已公开上线：[打开作品集](https://claier-zhang-portfolio.aware-pear-9948.chatgpt.site)。源码仓库保持私人。
 
 ## 启动
 
@@ -48,3 +48,22 @@ JSON 是内容索引，当前静态页面不会由它自动生成。修改项目
 
 项目按独立方案归档：一个 PPT／PDF 对应一个展示详情页。七炭河品牌 VIS 与品牌文化规划已拆分，两套空间方案保持独立。每个案例的原始方案来源记录在 src/content/projects.json 的 source_document 字段，核对表见 docs/project-source-verification.json。
 
+
+## 在线访问与完整克隆
+
+- 公开网站：https://claier-zhang-portfolio.aware-pear-9948.chatgpt.site
+- 私人源码仓库：https://github.com/clover836583284/claier-portfolio
+
+网站由 OpenAI Sites 托管，不依赖本机预览服务。
+
+两份大型 PDF 使用 Git LFS 保存完整原件。安装 Git LFS 并登录有权限的 GitHub 账号后：
+
+```sh
+git lfs install
+git clone https://github.com/clover836583284/claier-portfolio.git
+cd claier-portfolio
+git lfs pull
+npm run dev
+```
+
+线上只对两份 PDF 使用压缩副本，保留全部页数和文字。页面、3D 资源、动画和交互代码保持一致。当前 GitHub 备份与 Sites 发布为两个独立操作，推送 GitHub 不会自动重新发布 Sites；更新后需重新构建并发布。
