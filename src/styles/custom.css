@@ -926,3 +926,46 @@ button:focus-visible {
     text-align: left;
   }
 }
+
+
+/* Dual Demo Switcher Tabs on /demo/ */
+.claier-demo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.claier-demo-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d6d8e4;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.claier-demo-tab:hover {
+  border-color: rgba(197, 255, 120, 0.65);
+  color: #ffffff;
+}
+.claier-demo-tab.active {
+  background: #c5ff78;
+  border-color: #c5ff78;
+  color: #11180b;
+  font-weight: 600;
+}
+.claier-demo-tab-index {
+  font-family: monospace;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.claier-demo-panel {
+  display: none;
+}
+.claier-demo-panel.active {
+  display: block;
+}

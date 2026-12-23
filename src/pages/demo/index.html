@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="zh-Hans">
-<head><!-- 基本设定 --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="Astro v5.13.3" name="generator"/><!-- Title --><title>交互项目 Demo · MechLab — CLAIER-張</title><!-- Google Analytics -->
+<head><!-- 基本设定 --><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="Astro v5.13.3" name="generator"/><!-- Title --><title>交互项目 Demo — CLAIER-張</title><!-- Google Analytics -->
 <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -11,7 +11,7 @@
 
       gtag("config", "G-R00M7W3JTS");
     </script>
-<!-- SEO Meta Tags --><meta content="交互项目 Demo：MechLab 机械专业 3D 手势粒子实验室。纯前端 WebGL2 Transform Feedback 20 万粒子物理仿真与本地离线 MediaPipe 21 关键点手势追踪。" name="description"/><!-- Open Graph / Facebook --><meta content="website" property="og:type"/><meta content="交互项目 Demo · MechLab — CLAIER-張" property="og:title"/><meta content="纯前端 WebGL2 Transform Feedback 20 万粒子物理仿真与本地离线 MediaPipe 21 关键点手势追踪。" property="og:description"/><meta content="CLAIER-張" property="og:site_name"/><meta content="zh_CN" property="og:locale"/><!-- Twitter --><meta content="summary_large_image" name="twitter:card"/><meta content="交互项目 Demo · MechLab — CLAIER-張" name="twitter:title"/><meta content="纯前端 WebGL2 Transform Feedback 20 万粒子物理仿真与本地离线 MediaPipe 21 关键点手势追踪。" name="twitter:description"/><!-- Favicon --><link href="/claier/c.svg" rel="icon"/><link href="/claier/c.svg" rel="apple-touch-icon"/><!-- その他 --><meta content="#000000" name="theme-color"/><meta content="#000000" name="msapplication-TileColor"/><link href="/_astro/index.DnJ5xLaK.css" rel="stylesheet"/>
+<!-- SEO Meta Tags --><meta content="交互项目 Demo：机械专业 3D 手势粒子实验室与智慧农场物联网数字孪生大屏，支持实时交互与全屏体验。" name="description"/><!-- Open Graph / Facebook --><meta content="website" property="og:type"/><meta content="交互项目 Demo — CLAIER-張" property="og:title"/><meta content="机械专业 3D 手势粒子实验室与智慧农场物联网数字孪生大屏。" property="og:description"/><meta content="CLAIER-張" property="og:site_name"/><meta content="zh_CN" property="og:locale"/><!-- Twitter --><meta content="summary_large_image" name="twitter:card"/><meta content="交互项目 Demo — CLAIER-張" name="twitter:title"/><meta content="机械专业 3D 手势粒子实验室与智慧农场物联网数字孪生大屏。" name="twitter:description"/><!-- Favicon --><link href="/claier/c.svg" rel="icon"/><link href="/claier/c.svg" rel="apple-touch-icon"/><!-- その他 --><meta content="#000000" name="theme-color"/><meta content="#000000" name="msapplication-TileColor"/><link href="/_astro/index.DnJ5xLaK.css" rel="stylesheet"/>
 <style>
       @charset "UTF-8";
       * {
@@ -201,118 +201,178 @@
 <main class="Layout__main" id="swup">
 <div class="claier-page claier-demo-page">
   <section class="claier-demo-hero" aria-labelledby="demo-title">
-    <p class="claier-kicker">INTERACTIVE DEMO / 01</p>
+    <p class="claier-kicker">INTERACTIVE DEMOS</p>
     <h1 id="demo-title">
       交互项目 Demo
-      <span>机械专业 3D 手势粒子实验室</span>
+      <span id="demo-subtitle">机械专业 3D 手势粒子实验室</span>
     </h1>
-    <p class="claier-demo-lead">
+    <p class="claier-demo-lead" id="demo-lead">
       实时驱动 20 万粒子 GPU 物理仿真，结合本地离线 <strong>MediaPipe 21 关键点手势追踪</strong>，支持行星齿轮减速器、四缸往复式内燃机与六轴工业机械臂的运动学联动、爆炸视图及 X/Y/Z 全息 CT 动态剖切。零外部 CDN、零云端上传，可在浏览器中直接交互体验。
     </p>
-    <div class="claier-demo-tech-tags">
-      <span>WebGL2 Transform Feedback</span>
+    <div class="claier-demo-tabs" role="tablist" aria-label="切换交互项目">
+      <button class="claier-demo-tab active" data-demo-tab="mech" role="tab" aria-selected="true" type="button">
+        <span class="claier-demo-tab-index">01</span>
+        <span>3D 手势粒子实验室</span>
+      </button>
+      <button class="claier-demo-tab" data-demo-tab="farm" role="tab" aria-selected="false" type="button">
+        <span class="claier-demo-tab-index">02</span>
+        <span>智慧农场物联网数字孪生大屏</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Panel 1: 3D 手势粒子实验室 -->
+  <div class="claier-demo-panel active" id="panel-mech" role="tabpanel">
+    <div class="claier-demo-tech-tags" style="margin-top:0;margin-bottom:18px">
       <span>200K GPU Particles · 60 FPS</span>
       <span>MediaPipe 21 Keypoints</span>
+      <span>左右挥手切换模型</span>
       <span>X / Y / Z CT 剖切</span>
-      <span>AGPL-3.0 开源</span>
     </div>
-  </section>
-
-  <section class="claier-demo-stage-wrap" aria-label="MechLab 实时交互窗口">
-    <div class="claier-demo-toolbar">
-      <div class="claier-demo-status">
-        <span class="claier-demo-dot" aria-hidden="true"></span>
-        <span>LIVE · 3D 手势粒子交互实验室</span>
-      </div>
-      <div class="claier-demo-actions">
-        <button class="claier-demo-btn" id="mechlab-reload-btn" type="button" onclick="const f=document.getElementById('mechlab-frame');if(f){f.src=f.src;}">↻ 重新加载</button>
-        <a class="claier-demo-btn claier-demo-btn-primary" href="/mechlab/" rel="noopener noreferrer" target="_blank">新窗口全屏体验 ↗</a>
-      </div>
-    </div>
-    <div class="claier-demo-viewport" data-lenis-prevent="">
-      <iframe
-        id="mechlab-frame"
-        src="/mechlab/"
-        title="机械专业 3D 手势粒子实验室"
-        allow="camera; fullscreen; autoplay"
-        allowfullscreen
-        loading="eager"
-      ></iframe>
-    </div>
-    <div class="claier-demo-tip">
-      <span>提示：点击画面内右上角「<strong>开启手势</strong>」（或点击画面后按 <code>C</code> 键），在浏览器弹窗中允许摄像头权限即可在本页面内直接隔空手势操控。</span>
-      <span>快捷键：<code>C</code> 摄像头 · <code>X</code> CT 剖切 · <code>V</code> 切换画质 · <code>A/D</code> 旋转</span>
-    </div>
-  </section>
-
-  <section class="claier-demo-section" aria-labelledby="demo-models-title">
-    <header class="claier-demo-section-head">
-      <p class="claier-kicker">3D KINEMATIC MODELS / 02</p>
-      <h2 id="demo-models-title">内置三大运动学机械模型</h2>
-    </header>
-    <div class="claier-demo-gallery">
-      <article class="claier-demo-card">
-        <img src="/portfolio/mechlab/preview-robot.jpg" alt="六轴工业机械臂预览" loading="lazy"/>
-        <div class="claier-demo-card-body">
-          <h3>六轴工业机械臂</h3>
-          <p>支持双手分合与多关节运动学联动演示，配合精密实体、CAD 蓝图与全息星云三档渲染切换。</p>
+    <section class="claier-demo-stage-wrap" aria-label="3D 手势粒子实时交互窗口">
+      <div class="claier-demo-toolbar">
+        <div class="claier-demo-status">
+          <span class="claier-demo-dot" aria-hidden="true"></span>
+          <span>LIVE · 3D 手势粒子交互实验室</span>
         </div>
-      </article>
-      <article class="claier-demo-card">
-        <img src="/portfolio/mechlab/preview-gearbox.jpg" alt="行星齿轮减速器预览" loading="lazy"/>
-        <div class="claier-demo-card-body">
-          <h3>行星齿轮减速器</h3>
-          <p>上下剖分箱体、太阳轮（Z=24）、3 组 120° 均布行星轮与内齿圈（Z=72），呈现零滑移公转与自转。</p>
+        <div class="claier-demo-actions">
+          <button class="claier-demo-btn" type="button" onclick="const f=document.getElementById('mechlab-frame');if(f){f.src=f.src;}">↻ 重新加载</button>
+          <a class="claier-demo-btn claier-demo-btn-primary" href="/mechlab/" rel="noopener noreferrer" target="_blank">新窗口全屏体验 ↗</a>
         </div>
-      </article>
-      <article class="claier-demo-card">
-        <img src="/portfolio/mechlab/preview-engine.jpg" alt="四缸往复式内燃机预览" loading="lazy"/>
-        <div class="claier-demo-card-body">
-          <h3>四缸往复式内燃机</h3>
-          <p>顶置 1:2 配气凸轮轴与 1-3-4-2 点火序四缸活塞，精准展示曲柄滑块运动学与分层爆炸视图。</p>
+      </div>
+      <div class="claier-demo-viewport" data-lenis-prevent="">
+        <iframe
+          id="mechlab-frame"
+          src="/mechlab/"
+          title="机械专业 3D 手势粒子实验室"
+          allow="camera; fullscreen; autoplay"
+          allowfullscreen
+          loading="eager"
+        ></iframe>
+      </div>
+      <div class="claier-demo-tip">
+        <span>提示：点击画面内右上角「<strong>开启手势</strong>」（或点击画面后按 <code>C</code> 键），允许摄像头权限即可隔空挥手切换模型。</span>
+        <span>快捷键：<code>C</code> 摄像头 · <code>N</code> 切换模型 · <code>X</code> CT 剖切 · <code>V</code> 画质</span>
+      </div>
+    </section>
+
+    <section class="claier-demo-section" aria-labelledby="demo-models-title">
+      <header class="claier-demo-section-head">
+        <p class="claier-kicker">3D KINEMATIC MODELS</p>
+        <h2 id="demo-models-title">内置三大运动学机械模型</h2>
+      </header>
+      <div class="claier-demo-gallery">
+        <article class="claier-demo-card">
+          <img src="/portfolio/mechlab/preview-robot.jpg" alt="六轴工业机械臂预览" loading="lazy"/>
+          <div class="claier-demo-card-body">
+            <h3>六轴工业机械臂</h3>
+            <p>支持双手分合与多关节运动学联动演示，配合精密实体、CAD 蓝图与全息星云三档渲染切换。</p>
+          </div>
+        </article>
+        <article class="claier-demo-card">
+          <img src="/portfolio/mechlab/preview-gearbox.jpg" alt="行星齿轮减速器预览" loading="lazy"/>
+          <div class="claier-demo-card-body">
+            <h3>行星齿轮减速器</h3>
+            <p>上下剖分箱体、太阳轮（Z=24）、3 组 120° 均布行星轮与内齿圈（Z=72），呈现零滑移公转与自转。</p>
+          </div>
+        </article>
+        <article class="claier-demo-card">
+          <img src="/portfolio/mechlab/preview-engine.jpg" alt="四缸往复式内燃机预览" loading="lazy"/>
+          <div class="claier-demo-card-body">
+            <h3>四缸往复式内燃机</h3>
+            <p>顶置 1:2 配气凸轮轴与 1-3-4-2 点火序四缸活塞，精准展示曲柄滑块运动学与分层爆炸视图。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="claier-demo-section" aria-labelledby="demo-controls-title">
+      <header class="claier-demo-section-head">
+        <p class="claier-kicker">INTERACTION GUIDE</p>
+        <h2 id="demo-controls-title">手势与键鼠操控速查</h2>
+      </header>
+      <div class="claier-demo-controls-grid">
+        <div class="claier-demo-control-item">
+          <strong>拖拽 / A D 键</strong>
+          <span>360° 自由旋转 3D 机械视角</span>
         </div>
-      </article>
-    </div>
-  </section>
+        <div class="claier-demo-control-item">
+          <strong>滚轮 / ✌️ 剪刀手上下移</strong>
+          <span>无级缩放模型与内部结构细节</span>
+        </div>
+        <div class="claier-demo-control-item">
+          <strong>左右挥手 / N 键</strong>
+          <span>20 万粒子涡旋切换下一机械模型</span>
+        </div>
+        <div class="claier-demo-control-item">
+          <strong>点击零件 / 食指瞄准捏合</strong>
+          <span>选中部件并弹出《机械原理》微卡片</span>
+        </div>
+      </div>
+    </section>
+  </div>
 
-  <section class="claier-demo-section" aria-labelledby="demo-controls-title">
-    <header class="claier-demo-section-head">
-      <p class="claier-kicker">INTERACTION GUIDE / 03</p>
-      <h2 id="demo-controls-title">手势与键鼠操控速查</h2>
-    </header>
-    <div class="claier-demo-controls-grid">
-      <div class="claier-demo-control-item">
-        <strong>拖拽 / A D 键</strong>
-        <span>360° 自由旋转 3D 机械视角</span>
-      </div>
-      <div class="claier-demo-control-item">
-        <strong>滚轮 / ✌️ 剪刀手上下移</strong>
-        <span>无级缩放模型与内部结构细节</span>
-      </div>
-      <div class="claier-demo-control-item">
-        <strong>左右挥手 / N 键</strong>
-        <span>20 万粒子涡旋切换下一机械模型</span>
-      </div>
-      <div class="claier-demo-control-item">
-        <strong>点击零件 / 食指瞄准捏合</strong>
-        <span>选中部件并弹出《机械原理》微卡片</span>
-      </div>
-      <div class="claier-demo-control-item">
-        <strong>X / V / C / Space</strong>
-        <span>CT 剖切 / 切换 3 档画质 / 摄像头 / 自动演播</span>
-      </div>
+  <!-- Panel 2: 智慧农场物联网数字孪生大屏 -->
+  <div class="claier-demo-panel" id="panel-farm" role="tabpanel">
+    <div class="claier-demo-tech-tags" style="margin-top:0;margin-bottom:18px">
+      <span>3D 数字农场场景</span>
+      <span>5 类物联网传感器遥测</span>
+      <span>自动阈值与手动灌溉联动</span>
+      <span>避雨与防干烧保护</span>
+      <span>双模 MQTT / 仿真引擎</span>
     </div>
-  </section>
+    <section class="claier-demo-stage-wrap" aria-label="智慧农场物联网数字孪生交互大屏">
+      <div class="claier-demo-toolbar">
+        <div class="claier-demo-status">
+          <span class="claier-demo-dot" aria-hidden="true"></span>
+          <span>LIVE · 智慧农场物联网数字孪生大屏</span>
+        </div>
+        <div class="claier-demo-actions">
+          <button class="claier-demo-btn" type="button" onclick="const f=document.getElementById('farm-frame');if(f&&f.dataset.src){f.src=f.dataset.src;}">↻ 重新加载</button>
+          <a class="claier-demo-btn claier-demo-btn-primary" href="/smart-farm/" rel="noopener noreferrer" target="_blank">新窗口全屏体验 ↗</a>
+        </div>
+      </div>
+      <div class="claier-demo-viewport" data-lenis-prevent="">
+        <iframe
+          id="farm-frame"
+          data-src="/smart-farm/"
+          title="智慧农场物联网数字孪生大屏"
+          allow="fullscreen"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="claier-demo-tip">
+        <span>提示：拖拽可 360° 旋转 3D 农场视角；点击右侧「开启水泵 / 模拟降雨 / 模拟干旱 / 低水位保护」可实时看到喷灌粒子、土壤湿度与日志联动。</span>
+        <span>预留：右上角「物联网接入配置」支持对接真实 ESP32 节点</span>
+      </div>
+    </section>
 
-  <aside class="claier-demo-credit" aria-label="开源协议与署名声明">
-    <strong>开源署名与协议说明：</strong>
-    本页面展示的 <strong>MechLab · 机械专业 3D 手势粒子实验室</strong> 为开源项目，原创作者
-    <a href="https://github.com/zxy041013" rel="noopener noreferrer" target="_blank">@zxy041013</a>，
-    官方仓库：
-    <a href="https://github.com/zxy041013/mech-particle-lab" rel="noopener noreferrer" target="_blank">github.com/zxy041013/mech-particle-lab</a>，
-    遵循 <strong>GNU AGPL-3.0</strong> 开源协议。线上服务直接加载作者官方 GitHub Pages 构建版本：
-    <a href="https://zxy041013.github.io/mech-particle-lab/" rel="noopener noreferrer" target="_blank">zxy041013.github.io/mech-particle-lab/</a>。
-  </aside>
+    <section class="claier-demo-section" aria-labelledby="farm-features-title">
+      <header class="claier-demo-section-head">
+        <p class="claier-kicker">IOT CAPABILITIES</p>
+        <h2 id="farm-features-title">核心物联网监测与自动控制能力</h2>
+      </header>
+      <div class="claier-demo-controls-grid">
+        <div class="claier-demo-control-item">
+          <strong>空气温湿度（DHT22）</strong>
+          <span>实时采集温室与田间空气环境并绘制动态趋势</span>
+        </div>
+        <div class="claier-demo-control-item">
+          <strong>土壤温湿度（GPIO35 / DS18B20）</strong>
+          <span>湿度低于阈值自动触发灌溉，土壤色泽实时变化</span>
+        </div>
+        <div class="claier-demo-control-item">
+          <strong>蓄水池水位与雨量保护</strong>
+          <span>低水位（≤8%）防干烧停机，降雨时自动暂停灌溉</span>
+        </div>
+        <div class="claier-demo-control-item">
+          <strong>继电器双模控制（GPIO17）</strong>
+          <span>支持自动阈值策略与手动强制启停双向切换</span>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
 </main>
 </div>
@@ -327,4 +387,39 @@
 </div>
 </div>
 <!-- @include Footer -->
+<script>
+  (function () {
+    const meta = {
+      mech: {
+        subtitle: "机械专业 3D 手势粒子实验室",
+        lead: "实时驱动 20 万粒子 GPU 物理仿真，结合本地离线 <strong>MediaPipe 21 关键点手势追踪</strong>，支持行星齿轮减速器、四缸往复式内燃机与六轴工业机械臂的运动学联动、爆炸视图及 X/Y/Z 全息 CT 动态剖切。零外部 CDN、零云端上传，可在浏览器中直接交互体验。",
+      },
+      farm: {
+        subtitle: "智慧农场物联网数字孪生大屏",
+        lead: "融合 3D 农田温室可视化大屏与完整物联网控制逻辑：实时监测空气温湿度、土壤温湿度、雨量与蓄水池水位，支持自动阈值灌溉、手动强制启停、避雨与低水位防干烧保护，并预留真实 ESP32 / MQTT 节点接入配置。",
+      },
+    };
+    const tabs = document.querySelectorAll("[data-demo-tab]");
+    const sub = document.getElementById("demo-subtitle");
+    const lead = document.getElementById("demo-lead");
+    const farmFrame = document.getElementById("farm-frame");
+    function activate(key) {
+      tabs.forEach((btn) => {
+        const on = btn.dataset.demoTab === key;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.getElementById("panel-mech").classList.toggle("active", key === "mech");
+      document.getElementById("panel-farm").classList.toggle("active", key === "farm");
+      if (sub && meta[key]) sub.textContent = meta[key].subtitle;
+      if (lead && meta[key]) lead.innerHTML = meta[key].lead;
+      if (key === "farm" && farmFrame && !farmFrame.src) {
+        farmFrame.src = farmFrame.dataset.src;
+      }
+    }
+    tabs.forEach((btn) => btn.addEventListener("click", () => activate(btn.dataset.demoTab)));
+    const params = new URLSearchParams(location.search);
+    if (params.get("project") === "smart-farm") activate("farm");
+  })();
+</script>
 <script src="/_astro/index.astro_astro_type_script_index_0_lang.Cn_goiN_.js" type="module"></script><script src="/custom.js" type="module"></script> </body></html>

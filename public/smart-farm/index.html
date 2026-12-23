@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智慧农场物联网数字孪生大屏</title>
+  <style>
+    :root {
+      --bg: #050a0f;
+      --panel: rgba(8, 17, 26, 0.78);
+      --panel-strong: rgba(8, 17, 26, 0.92);
+      --border: rgba(114, 214, 255, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.10);
+      --accent: #c5ff78;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --danger: #f87171;
+      --text: #eef6ff;
+      --muted: #8fa6ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #0c1f2e 0%, #060e16 58%, #03070b 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      user-select: none;
+    }
+    #scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    #scene:active { cursor: grabbing; }
+
+    /* Top HUD */
+    .topbar {
+      position: fixed;
+      top: 14px; left: 16px; right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .topbar > * { pointer-events: auto; }
+    .title-pill {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 16px;
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    .live-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .title-pill h1 { font-size: 16px; font-weight: 600; letter-spacing: 0.04em; }
+    .title-pill span { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .chip-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .chip-btn.active { background: rgba(56,189,248,0.18); border-color: var(--cyan); color: #7dd3fc; }
+    .chip-btn.accent { background: rgba(197,255,120,0.16); border-color: var(--accent); color: var(--accent); }
+    .mode-badge {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: ui-monospace, monospace;
+      background: rgba(197,255,120,0.12);
+      border: 1px solid rgba(197,255,120,0.38);
+      color: var(--accent);
+    }
+
+    /* Side Panels */
+    .panel {
+      position: fixed;
+      top: 72px;
+      bottom: 16px;
+      width: 288px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 2px;
+      z-index: 8;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(114,214,255,0.25) transparent;
+    }
+    .panel-left { left: 16px; }
+    .panel-right { right: 16px; }
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.38);
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .card-title { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #c7e6ff; }
+    .card-sub { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; }
+
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-soft);
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
+    .kpi-pin { font-family: ui-monospace, monospace; font-size: 9px; opacity: 0.7; }
+    .kpi-value { font-size: 21px; font-weight: 600; margin-top: 3px; font-family: ui-monospace, SFMono-Regular, monospace; }
+    .kpi-unit { font-size: 11px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+    .kpi.cyan .kpi-value { color: #7dd3fc; }
+    .kpi.accent .kpi-value { color: var(--accent); }
+    .kpi.amber .kpi-value { color: #fcd34d; }
+    .kpi.danger .kpi-value { color: #fca5a5; }
+    .bar-track { margin-top: 6px; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: var(--accent); transition: width 0.35s ease; }
+    .bar-fill.cyan { background: var(--cyan); }
+    .bar-fill.amber { background: var(--amber); }
+    .bar-fill.danger { background: var(--danger); }
+
+    /* Weather / Status row */
+    .status-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; padding: 6px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .status-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .status-tag {
+      padding: 2px 9px; border-radius: 999px; font-size: 11px; font-family: ui-monospace, monospace;
+      background: rgba(197,255,120,0.12); color: var(--accent); border: 1px solid rgba(197,255,120,0.3);
+    }
+    .status-tag.warn { background: rgba(251,191,36,0.14); color: #fcd34d; border-color: rgba(251,191,36,0.35); }
+    .status-tag.danger { background: rgba(248,113,113,0.14); color: #fca5a5; border-color: rgba(248,113,113,0.4); }
+    .status-tag.blue { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+
+    /* Relay Controls */
+    .pump-box {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 10px;
+    }
+    .pump-box.on {
+      background: rgba(56,189,248,0.12);
+      border-color: rgba(56,189,248,0.55);
+      box-shadow: inset 0 0 18px rgba(56,189,248,0.12);
+    }
+    .pump-info strong { display: block; font-size: 13px; }
+    .pump-info small { font-size: 11px; color: var(--muted); }
+    .switch-btn {
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06);
+      color: var(--text); cursor: pointer; transition: all 0.2s ease;
+    }
+    .switch-btn.on { background: var(--cyan); border-color: var(--cyan); color: #05131f; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .seg button {
+      padding: 7px 8px; border-radius: 8px; font-size: 12px; cursor: pointer;
+      border: 1px solid var(--border-soft); background: rgba(255,255,255,0.03); color: var(--muted);
+    }
+    .seg button.active { background: rgba(197,255,120,0.16); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .slider-row { margin-top: 8px; font-size: 11px; color: var(--muted); }
+    .slider-row .head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .mini-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+    .mini-btn {
+      padding: 6px 8px; border-radius: 8px; font-size: 11px; cursor: pointer;
+      border: 1px solid var(--border-soft); background: rgba(255,255,255,0.04); color: var(--text);
+    }
+    .mini-btn:hover { border-color: var(--cyan); color: #7dd3fc; }
+    .mini-btn.active { border-color: var(--cyan); background: rgba(56,189,248,0.16); color: #7dd3fc; }
+
+    /* Chart */
+    #trend-chart { width: 100%; height: 112px; display: block; }
+    .legend { display: flex; gap: 14px; font-size: 10px; color: var(--muted); margin-top: 4px; }
+    .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+
+    /* Logs */
+    .log-list {
+      display: flex; flex-direction: column; gap: 6px;
+      max-height: 165px; overflow-y: auto;
+      font-size: 11px; font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+    .log-item {
+      padding: 5px 8px; border-radius: 6px;
+      background: rgba(255,255,255,0.03);
+      border-left: 2px solid var(--cyan);
+      color: #c9d9e8; line-height: 1.45;
+    }
+    .log-item.warn { border-left-color: var(--amber); color: #fde68a; }
+    .log-item.danger { border-left-color: var(--danger); color: #fecaca; }
+    .log-item.ok { border-left-color: var(--accent); color: #e2ffb5; }
+    .log-item time { opacity: 0.6; margin-right: 5px; }
+
+    /* Bottom center hint */
+    .bottom-hint {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(8, 17, 26, 0.72); border: 1px solid var(--border-soft);
+      font-size: 11px; color: var(--muted); z-index: 6; pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Modal */
+    .modal-mask {
+      position: fixed; inset: 0; background: rgba(2, 6, 12, 0.72);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 30;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      width: min(460px, 92vw);
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .modal h2 { font-size: 16px; margin-bottom: 6px; }
+    .modal p { font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border-soft);
+      color: var(--text); font-family: ui-monospace, monospace; font-size: 12px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    @media (max-width: 1080px) {
+      .panel { width: 248px; }
+      .bottom-hint { display: none; }
+    }
+    @media (max-width: 780px) {
+      .panel { position: static; width: auto; max-height: none; overflow: visible; }
+      html, body { overflow: auto; }
+      #scene { position: relative; height: 46vh; }
+      .topbar { position: sticky; top: 0; background: rgba(5,10,15,0.9); padding: 10px 12px; margin: 0; left: 0; right: 0; }
+      .panel-left, .panel-right { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 智慧农场数字孪生场景"></canvas>
+
+  <header class="topbar">
+    <div class="title-pill">
+      <span class="live-dot"></span>
+      <div>
+        <h1>智慧农场物联网数字孪生大屏</h1>
+        <span>ESP32-01 · 3D 农田温室联动 · 5 类传感器遥测</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="mode-badge" id="conn-badge">SIMULATION · 实时仿真</span>
+      <button class="chip-btn" id="btn-reset-view" type="button">⟲ 重置视角</button>
+      <button class="chip-btn active" id="btn-auto-rotate" type="button">↻ 自动环绕</button>
+      <button class="chip-btn accent" id="btn-open-iot" type="button">⚙ 物联网接入配置</button>
+    </div>
+  </header>
+
+  <aside class="panel panel-left">
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">环境遥测指标</span>
+        <span class="card-sub">sf/esp32-01/sensor</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi cyan">
+          <div class="kpi-label"><span>空气温度</span><span class="kpi-pin">DHT22</span></div>
+          <div class="kpi-value"><span id="val-air-temp">26.4</span><span class="kpi-unit">°C</span></div>
+          <div class="bar-track"><div class="bar-fill cyan" id="bar-air-temp" style="width:58%"></div></div>
+        </div>
+        <div class="kpi cyan">
+          <div class="kpi-label"><span>空气湿度</span><span class="kpi-pin">DHT22</span></div>
+          <div class="kpi-value"><span id="val-air-hum">61</span><span class="kpi-unit">%</span></div>
+          <div class="bar-track"><div class="bar-fill cyan" id="bar-air-hum" style="width:61%"></div></div>
+        </div>
+        <div class="kpi accent" id="kpi-soil">
+          <div class="kpi-label"><span>土壤湿度</span><span class="kpi-pin">GPIO35</span></div>
+          <div class="kpi-value"><span id="val-soil-moist">42</span><span class="kpi-unit">%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="bar-soil-moist" style="width:42%"></div></div>
+        </div>
+        <div class="kpi amber">
+          <div class="kpi-label"><span>土壤温度</span><span class="kpi-pin">DS18B20</span></div>
+          <div class="kpi-value"><span id="val-soil-temp">21.8</span><span class="kpi-unit">°C</span></div>
+          <div class="bar-track"><div class="bar-fill amber" id="bar-soil-temp" style="width:48%"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <div class="status-row">
+          <span>蓄水池水位（GPIO34）</span>
+          <span class="status-tag blue" id="val-water-level">78%</span>
+        </div>
+        <div class="bar-track" style="margin-bottom:8px"><div class="bar-fill cyan" id="bar-water-level" style="width:78%"></div></div>
+        <div class="status-row">
+          <span>雨量传感器（GPIO18）</span>
+          <span class="status-tag" id="val-rain">晴朗 · 无雨</span>
+        </div>
+        <div class="status-row">
+          <span>通信链路（4G LTE）</span>
+          <span class="status-tag" id="val-link">在线 · 24ms</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">实时趋势曲线</span>
+        <span class="card-sub">最近 40 次采样</span>
+      </div>
+      <canvas id="trend-chart" width="260" height="112"></canvas>
+      <div class="legend">
+        <span><i style="background:#c5ff78"></i>土壤湿度 (%)</span>
+        <span><i style="background:#38bdf8"></i>空气温度 (°C)</span>
+      </div>
+    </section>
+  </aside>
+
+  <aside class="panel panel-right">
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">智能灌溉控制</span>
+        <span class="card-sub">Relay · GPIO17</span>
+      </div>
+      <div class="pump-box" id="pump-box">
+        <div class="pump-info">
+          <strong id="pump-state-title">水泵已关闭</strong>
+          <small id="pump-state-sub">待机监测土壤湿度</small>
+        </div>
+        <button class="switch-btn" id="btn-pump-toggle" type="button">开启水泵</button>
+      </div>
+      <div class="seg" role="group" aria-label="灌溉模式">
+        <button id="btn-mode-auto" class="active" type="button">自动阈值控制</button>
+        <button id="btn-mode-manual" type="button">手动强制控制</button>
+      </div>
+      <div class="slider-row">
+        <div class="head"><span>自动灌溉启动阈值</span><strong id="lbl-threshold">35%</strong></div>
+        <input id="cfg-threshold" type="range" min="20" max="65" value="35" />
+      </div>
+      <div class="slider-row">
+        <div class="head"><span>蒸发速率模拟</span><strong id="lbl-speed">1.0×</strong></div>
+        <input id="cfg-speed" type="range" min="0.5" max="4" step="0.5" value="1" />
+      </div>
+      <div class="mini-actions">
+        <button class="mini-btn" id="btn-toggle-rain" type="button">🌧 模拟降雨</button>
+        <button class="mini-btn" id="btn-refill-tank" type="button">💧 补满蓄水池</button>
+        <button class="mini-btn" id="btn-dry-test" type="button">☀ 模拟干旱</button>
+        <button class="mini-btn" id="btn-low-tank" type="button">⚠ 低水位保护</button>
+      </div>
+    </section>
+
+    <section class="card" style="flex:1;min-height:160px">
+      <div class="card-head">
+        <span class="card-title">设备与策略日志</span>
+        <span class="card-sub">sf/devices/relay</span>
+      </div>
+      <div class="log-list" id="log-list"></div>
+    </section>
+  </aside>
+
+  <div class="bottom-hint">拖拽旋转 3D 农场视角 · 滚轮缩放 · 开启水泵或模拟降雨实时联动 3D 场景</div>
+
+  <div class="modal-mask" id="iot-modal" role="dialog" aria-modal="true" aria-labelledby="iot-modal-title">
+    <div class="modal">
+      <h2 id="iot-modal-title">物联网真实设备接入配置</h2>
+      <p>默认运行在<strong>实时仿真模式</strong>（无需硬件即可体验全部监测与灌溉联动）。若已部署 ESP32 节点与后端服务，可在此填写实时接口或 MQTT WebSocket 地址进行切换。</p>
+      <div class="field">
+        <label for="api-url">REST API 地址（可选，如 https://api.example.com/api）</label>
+        <input id="api-url" type="text" placeholder="留空则使用内置仿真引擎" />
+      </div>
+      <div class="field">
+        <label for="mqtt-topic">遥测 Topic</label>
+        <input id="mqtt-topic" type="text" value="sf/esp32-01/sensor" />
+      </div>
+      <div class="field">
+        <label for="cmd-topic">继电器控制 Topic</label>
+        <input id="cmd-topic" type="text" value="sf/devices/relay/command" />
+      </div>
+      <div class="modal-actions">
+        <button class="chip-btn" id="btn-close-iot" type="button">取消</button>
+        <button class="chip-btn accent" id="btn-save-iot" type="button">应用并切换</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    // --- IoT Telemetry State (mirrors Smart_Farming sensor/actuator schema) ---
+    const state = {
+      airTemp: 26.4,
+      airHum: 61.0,
+      soilMoist: 42.0,
+      soilTemp: 21.8,
+      waterLevel: 78.0,
+      isRaining: false,
+      pumpOn: false,
+      autoMode: true,
+      threshold: 35,
+      simSpeed: 1.0,
+      apiBase: '',
+      historySoil: [],
+      historyTemp: [],
+      cameraYaw: 0.72,
+      cameraPitch: 0.56,
+      zoom: 1.0,
+      autoRotate: true,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      sprayParticles: [],
+      rainParticles: [],
+      fanAngle: 0,
+      lastTick: performance.now(),
+      uiTimer: 0,
+    };
+
+    for (let i = 0; i < 40; i++) {
+      state.historySoil.push(42 + Math.sin(i * 0.25) * 3);
+      state.historyTemp.push(26 + Math.cos(i * 0.2) * 1.1);
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const logList = $('log-list');
+
+    function addLog(msg, level = 'info') {
+      const now = new Date();
+      const t = now.toTimeString().slice(0, 8);
+      const div = document.createElement('div');
+      div.className = 'log-item ' + level;
+      div.innerHTML = `<time>${t}</time>${msg}`;
+      logList.prepend(div);
+      while (logList.children.length > 24) logList.lastChild.remove();
+    }
+
+    function setPump(on, reason) {
+      if (on && state.waterLevel <= 8) {
+        addLog('蓄水池水位过低（≤8%），已触发防干烧保护，拒绝启动水泵', 'danger');
+        state.pumpOn = false;
+        syncUI();
+        return;
+      }
+      if (state.pumpOn === on) return;
+      state.pumpOn = on;
+      addLog(`${on ? '继电器吸合 · 水泵开启' : '继电器断开 · 水泵停止'}（${reason}）`, on ? 'info' : 'ok');
+      syncUI();
+    }
+
+    function syncUI() {
+      $('val-air-temp').textContent = state.airTemp.toFixed(1);
+      $('val-air-hum').textContent = Math.round(state.airHum);
+      $('val-soil-moist').textContent = Math.round(state.soilMoist);
+      $('val-soil-temp').textContent = state.soilTemp.toFixed(1);
+      $('val-water-level').textContent = Math.round(state.waterLevel) + '%';
+
+      $('bar-air-temp').style.width = Math.max(5, Math.min(100, (state.airTemp / 45) * 100)) + '%';
+      $('bar-air-hum').style.width = Math.max(5, Math.min(100, state.airHum)) + '%';
+      $('bar-soil-moist').style.width = Math.max(4, Math.min(100, state.soilMoist)) + '%';
+      $('bar-soil-temp').style.width = Math.max(5, Math.min(100, (state.soilTemp / 40) * 100)) + '%';
+      $('bar-water-level').style.width = Math.max(3, Math.min(100, state.waterLevel)) + '%';
+
+      const soilCard = $('kpi-soil');
+      const soilBar = $('bar-soil-moist');
+      if (state.soilMoist < state.threshold) {
+        soilCard.className = 'kpi danger'; soilBar.className = 'bar-fill danger';
+      } else if (state.soilMoist < state.threshold + 12) {
+        soilCard.className = 'kpi amber'; soilBar.className = 'bar-fill amber';
+      } else {
+        soilCard.className = 'kpi accent'; soilBar.className = 'bar-fill';
+      }
+
+      const wlTag = $('val-water-level');
+      const wlBar = $('bar-water-level');
+      if (state.waterLevel <= 15) {
+        wlTag.className = 'status-tag danger'; wlBar.className = 'bar-fill danger';
+      } else if (state.waterLevel <= 35) {
+        wlTag.className = 'status-tag warn'; wlBar.className = 'bar-fill amber';
+      } else {
+        wlTag.className = 'status-tag blue'; wlBar.className = 'bar-fill cyan';
+      }
+
+      const rainTag = $('val-rain');
+      if (state.isRaining) {
+        rainTag.textContent = '降雨中 · 自动避雨';
+        rainTag.className = 'status-tag blue';
+      } else {
+        rainTag.textContent = '晴朗 · 无雨';
+        rainTag.className = 'status-tag';
+      }
+
+      const pumpBox = $('pump-box');
+      const pumpBtn = $('btn-pump-toggle');
+      pumpBox.className = 'pump-box' + (state.pumpOn ? ' on' : '');
+      pumpBtn.className = 'switch-btn' + (state.pumpOn ? ' on' : '');
+      pumpBtn.textContent = state.pumpOn ? '关闭水泵' : '开启水泵';
+      $('pump-state-title').textContent = state.pumpOn ? '水泵运行中 · 喷灌作业' : '水泵已关闭';
+      $('pump-state-sub').textContent = state.autoMode
+        ? (state.pumpOn ? '自动补水至阈值+14%后停机' : `自动监测（低于 ${state.threshold}% 启动）`)
+        : '当前为手动强制控制模式';
+
+      $('btn-mode-auto').classList.toggle('active', state.autoMode);
+      $('btn-mode-manual').classList.toggle('active', !state.autoMode);
+      $('btn-toggle-rain').classList.toggle('active', state.isRaining);
+      $('btn-toggle-rain').textContent = state.isRaining ? '☀ 停止降雨' : '🌧 模拟降雨';
+      $('lbl-threshold').textContent = state.threshold + '%';
+      $('lbl-speed').textContent = state.simSpeed.toFixed(1) + '×';
+    }
+
+    function drawChart() {
+      const c = $('trend-chart');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const y = (h / 4) * i;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Soil moisture threshold dashed line
+      const ty = h - (state.threshold / 100) * (h - 14) - 7;
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(251,191,36,0.55)';
+      ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(w, ty); ctx.stroke();
+      ctx.restore();
+
+      function plot(arr, maxVal, color, fill) {
+        ctx.beginPath();
+        arr.forEach((v, i) => {
+          const x = (i / (arr.length - 1)) * w;
+          const y = h - (Math.max(0, Math.min(maxVal, v)) / maxVal) * (h - 14) - 7;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+
+      plot(state.historySoil, 100, '#c5ff78', 'rgba(197,255,120,0.09)');
+      plot(state.historyTemp, 45, '#38bdf8', 'rgba(56,189,248,0.06)');
+    }
+
+    function stepSimulation(dt) {
+      const k = dt * state.simSpeed;
+      // Natural drift
+      state.airTemp += (Math.sin(performance.now() * 0.00025) * 0.12 + (state.isRaining ? -0.35 : 0.08)) * k;
+      state.airTemp = Math.max(12, Math.min(40, state.airTemp));
+      state.airHum += ((state.isRaining ? 2.4 : -0.35) + (state.pumpOn ? 0.8 : 0)) * k;
+      state.airHum = Math.max(28, Math.min(96, state.airHum));
+      state.soilTemp += (state.airTemp - 4.2 - state.soilTemp) * 0.18 * k;
+
+      // Soil moisture dynamics
+      let dSoil = -0.95 * k;
+      if (state.isRaining) dSoil += 3.8 * k;
+      if (state.pumpOn) dSoil += 5.2 * k;
+      state.soilMoist = Math.max(5, Math.min(95, state.soilMoist + dSoil));
+
+      // Water tank dynamics
+      if (state.pumpOn) state.waterLevel = Math.max(0, state.waterLevel - 2.2 * k);
+      if (state.isRaining) state.waterLevel = Math.min(100, state.waterLevel + 1.6 * k);
+
+      // Dry-run safety cutoff
+      if (state.pumpOn && state.waterLevel <= 8) {
+        setPump(false, '低水位防干烧保护');
+      }
+
+      // Automatic Smart_Farming rules
+      if (state.autoMode) {
+        if (state.isRaining && state.pumpOn) {
+          setPump(false, '检测到降雨自动暂停');
+        } else if (!state.isRaining && !state.pumpOn && state.soilMoist < state.threshold && state.waterLevel > 12) {
+          setPump(true, `土壤湿度低于 ${state.threshold}%`);
+        } else if (state.pumpOn && state.soilMoist >= state.threshold + 14) {
+          setPump(false, '已达目标湿度自动停机');
+        }
+      }
+
+      state.uiTimer += dt;
+      if (state.uiTimer >= 0.75) {
+        state.uiTimer = 0;
+        state.historySoil.push(state.soilMoist);
+        state.historyTemp.push(state.airTemp);
+        if (state.historySoil.length > 40) state.historySoil.shift();
+        if (state.historyTemp.length > 40) state.historyTemp.shift();
+        syncUI();
+        drawChart();
+      }
+    }
+
+    // --- 3D Isometric Digital Farm Renderer (Zero external dependencies) ---
+    const canvas = $('scene');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0;
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function project(x, y, z) {
+      const cy = Math.cos(state.cameraYaw), sy = Math.sin(state.cameraYaw);
+      const cp = Math.cos(state.cameraPitch), sp = Math.sin(state.cameraPitch);
+      const rx = x * cy - z * sy;
+      const rz = x * sy + z * cy;
+      const ry = y * cp - rz * sp;
+      const depth = y * sp + rz * cp + 15;
+      const scale = (Math.min(W, H) * 0.85 * state.zoom) / Math.max(4, depth);
+      return { x: W * 0.5 + rx * scale, y: H * 0.53 - ry * scale, s: scale, d: depth };
+    }
+
+    function poly(pts, fill, stroke, lw = 1) {
+      const p = pts.map(pt => project(pt[0], pt[1], pt[2]));
+      ctx.beginPath();
+      ctx.moveTo(p[0].x, p[0].y);
+      for (let i = 1; i < p.length; i++) ctx.lineTo(p[i].x, p[i].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+      return p;
+    }
+
+    function box(cx, cy, cz, sx, sy, sz, topC, leftC, rightC, strokeC) {
+      const hx = sx / 2, hz = sz / 2;
+      const y0 = cy, y1 = cy + sy;
+      const faces = [
+        { pts: [[cx-hx,y1,cz-hz],[cx+hx,y1,cz-hz],[cx+hx,y1,cz+hz],[cx-hx,y1,cz+hz]], c: topC },
+        { pts: [[cx-hx,y0,cz+hz],[cx+hx,y0,cz+hz],[cx+hx,y1,cz+hz],[cx-hx,y1,cz+hz]], c: leftC },
+        { pts: [[cx+hx,y0,cz-hz],[cx+hx,y0,cz+hz],[cx+hx,y1,cz+hz],[cx+hx,y1,cz-hz]], c: rightC },
+        { pts: [[cx-hx,y0,cz-hz],[cx-hx,y0,cz+hz],[cx-hx,y1,cz+hz],[cx-hx,y1,cz-hz]], c: rightC },
+        { pts: [[cx-hx,y0,cz-hz],[cx+hx,y0,cz-hz],[cx+hx,y1,cz-hz],[cx-hx,y1,cz-hz]], c: leftC },
+      ];
+      faces.forEach(f => {
+        const avg = f.pts.reduce((a, p) => a + project(p[0], p[1], p[2]).d, 0) / 4;
+        f.d = avg;
+      });
+      faces.sort((a, b) => b.d - a.d);
+      faces.forEach(f => poly(f.pts, f.c, strokeC, 1));
+    }
+
+    function label3D(x, y, z, text, sub, color = '#c5ff78') {
+      const base = project(x, y, z);
+      const top = project(x, y + 0.85, z);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.7;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(base.x, base.y); ctx.lineTo(top.x, top.y); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(base.x, base.y, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '600 11px -apple-system, "PingFang SC", sans-serif';
+      const tw = Math.max(ctx.measureText(text).width, ctx.measureText(sub).width) + 18;
+      const bx = top.x - tw / 2, by = top.y - 34;
+      ctx.fillStyle = 'rgba(5, 13, 21, 0.82)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, tw, 31, 6);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f2f9ff';
+      ctx.textAlign = 'center';
+      ctx.fillText(text, top.x, by + 13);
+      ctx.fillStyle = color;
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.fillText(sub, top.x, by + 26);
+      ctx.restore();
+    }
+
+    function renderScene(dt) {
+      if (state.autoRotate && !state.dragging) state.cameraYaw += dt * 0.14;
+      state.fanAngle += dt * (state.pumpOn ? 8 : 2.6);
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle background grid glow
+      for (let i = -5; i <= 5; i++) {
+        const a = project(i * 1.1, -0.02, -5.5), b = project(i * 1.1, -0.02, 5.5);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const c = project(-5.5, -0.02, i * 1.1), d = project(5.5, -0.02, i * 1.1);
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(d.x, d.y); ctx.stroke();
+      }
+
+      // Base platform
+      box(0, -0.45, 0, 9.6, 0.45, 7.6, '#0f2230', '#0a1722', '#07111a', 'rgba(114,214,255,0.22)');
+
+      // Soil moisture reactive plots
+      const moistRatio = state.soilMoist / 100;
+      const soilR = Math.round(78 - moistRatio * 42);
+      const soilG = Math.round(62 - moistRatio * 12);
+      const soilB = Math.round(38 + moistRatio * 12);
+      const plotColor = `rgb(${soilR},${soilG},${soilB})`;
+      const cropGreen = state.soilMoist < state.threshold ? '#a3b83e' : '#58c963';
+
+      const plots = [[-2.4, 1.3], [0.2, 1.3], [-2.4, -1.2]];
+      plots.forEach(([px, pz]) => {
+        box(px, 0, pz, 2.2, 0.14, 1.9, plotColor, '#261f16', '#1c1610', 'rgba(197,255,120,0.24)');
+        // Crop rows
+        for (let r = -0.6; r <= 0.61; r += 0.4) {
+          for (let c = -0.75; c <= 0.76; c += 0.5) {
+            const p = project(px + c, 0.24, pz + r);
+            const hgt = (0.14 + moistRatio * 0.12) * p.s * 0.18;
+            ctx.fillStyle = cropGreen;
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y - hgt * 0.35, Math.max(2.5, 4.8 * state.zoom), Math.max(2.5, hgt + 2), 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        // Sprinkler head
+        const sp = project(px, 0.55, pz);
+        const sb = project(px, 0.14, pz);
+        ctx.strokeStyle = state.pumpOn ? '#38bdf8' : '#7b93a8';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(sb.x, sb.y); ctx.lineTo(sp.x, sp.y); ctx.stroke();
+        ctx.fillStyle = state.pumpOn ? '#7dd3fc' : '#94a3b8';
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 3, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Greenhouse (glass dome box)
+      box(2.7, 0, -1.1, 2.6, 1.55, 2.8, 'rgba(125,211,252,0.16)', 'rgba(56,189,248,0.12)', 'rgba(14,116,144,0.18)', 'rgba(125,211,252,0.55)');
+      // Internal greenhouse beds
+      box(2.7, 0.08, -1.75, 1.9, 0.18, 0.8, '#2b4a2e', '#1a2e1d', '#142416', 'rgba(197,255,120,0.35)');
+      box(2.7, 0.08, -0.45, 1.9, 0.18, 0.8, '#2b4a2e', '#1a2e1d', '#142416', 'rgba(197,255,120,0.35)');
+
+      // Water reservoir tank
+      const tx = 2.85, tz = 1.95;
+      box(tx, 0, tz, 1.45, 1.7, 1.45, 'rgba(56,189,248,0.08)', 'rgba(56,189,248,0.10)', 'rgba(14,116,144,0.14)', 'rgba(56,189,248,0.65)');
+      const waterH = Math.max(0.08, (state.waterLevel / 100) * 1.52);
+      box(tx, 0.05, tz, 1.32, waterH, 1.32, 'rgba(56,189,248,0.65)', 'rgba(14,165,233,0.48)', 'rgba(2,132,199,0.52)', 'rgba(186,230,253,0.55)');
+
+      // Pipe from tank to plots
+      const pipePts = [[tx - 0.72, 0.18, tz], [0.2, 0.18, tz], [0.2, 0.18, 1.3], [-2.4, 0.18, 1.3]];
+      ctx.beginPath();
+      pipePts.forEach((pt, idx) => {
+        const pp = project(pt[0], pt[1], pt[2]);
+        if (idx === 0) ctx.moveTo(pp.x, pp.y); else ctx.lineTo(pp.x, pp.y);
+      });
+      ctx.strokeStyle = state.pumpOn ? '#38bdf8' : 'rgba(148,163,184,0.42)';
+      ctx.lineWidth = state.pumpOn ? 4 : 3;
+      ctx.stroke();
+
+      // Weather mast + anemometer
+      const mBase = project(0.4, 0, -2.5);
+      const mTop = project(0.4, 2.35, -2.5);
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(mBase.x, mBase.y); ctx.lineTo(mTop.x, mTop.y); ctx.stroke();
+      for (let b = 0; b < 3; b++) {
+        const ang = state.fanAngle + (b * Math.PI * 2) / 3;
+        const arm = project(0.4 + Math.cos(ang) * 0.42, 2.35, -2.5 + Math.sin(ang) * 0.42);
+        ctx.strokeStyle = '#c5ff78'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(mTop.x, mTop.y); ctx.lineTo(arm.x, arm.y); ctx.stroke();
+        ctx.fillStyle = '#c5ff78'; ctx.beginPath(); ctx.arc(arm.x, arm.y, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Spray particles when pump is ON
+      if (state.pumpOn) {
+        plots.forEach(([px, pz]) => {
+          for (let n = 0; n < 3; n++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 0.7 + Math.random() * 0.8;
+            state.sprayParticles.push({
+              x: px, y: 0.56, z: pz,
+              vx: Math.cos(ang) * spd, vy: 1.55 + Math.random() * 0.6, vz: Math.sin(ang) * spd,
+              life: 0.85,
+            });
+          }
+        });
+      }
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.85)';
+      for (let i = state.sprayParticles.length - 1; i >= 0; i--) {
+        const p = state.sprayParticles[i];
+        p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+        p.vy -= 4.2 * dt; p.life -= dt;
+        if (p.life <= 0 || p.y < 0.1) { state.sprayParticles.splice(i, 1); continue; }
+        const sp = project(p.x, p.y, p.z);
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, Math.max(1.2, 2.2 * p.life), 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Rain particles
+      if (state.isRaining) {
+        for (let i = 0; i < 6; i++) {
+          state.rainParticles.push({
+            x: (Math.random() - 0.5) * 9,
+            y: 4.5 + Math.random() * 1.5,
+            z: (Math.random() - 0.5) * 7,
+          });
+        }
+      }
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.52)';
+      ctx.lineWidth = 1.2;
+      for (let i = state.rainParticles.length - 1; i >= 0; i--) {
+        const r = state.rainParticles[i];
+        r.y -= 7.2 * dt;
+        if (r.y < 0) { state.rainParticles.splice(i, 1); continue; }
+        const a = project(r.x, r.y, r.z), b = project(r.x, r.y + 0.35, r.z);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+
+      // Floating 3D Sensor Labels
+      label3D(-2.4, 0.55, 1.3, '1号灌溉区', `湿度 ${Math.round(state.soilMoist)}%`, state.soilMoist < state.threshold ? '#f87171' : '#c5ff78');
+      label3D(2.7, 1.55, -1.1, '智能温室大棚', `${state.airTemp.toFixed(1)}°C / ${Math.round(state.airHum)}%`, '#7dd3fc');
+      label3D(tx, 1.72, tz, '蓄水池', `水位 ${Math.round(state.waterLevel)}%`, state.waterLevel <= 15 ? '#f87171' : '#38bdf8');
+      label3D(0.4, 2.45, -2.5, '气象监测站', state.isRaining ? '降雨告警' : '晴朗正常', state.isRaining ? '#7dd3fc' : '#fcd34d');
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - state.lastTick) / 1000));
+      state.lastTick = now;
+      stepSimulation(dt);
+      renderScene(dt);
+      requestAnimationFrame(loop);
+    }
+
+    // --- Interactions ---
+    canvas.addEventListener('pointerdown', (e) => {
+      state.dragging = true; state.lastX = e.clientX; state.lastY = e.clientY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!state.dragging) return;
+      state.cameraYaw += (e.clientX - state.lastX) * 0.007;
+      state.cameraPitch = Math.max(0.24, Math.min(1.18, state.cameraPitch + (e.clientY - state.lastY) * 0.005));
+      state.lastX = e.clientX; state.lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', () => { state.dragging = false; });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      state.zoom = Math.max(0.62, Math.min(1.65, state.zoom - e.deltaY * 0.0008));
+    }, { passive: false });
+
+    $('btn-reset-view').addEventListener('click', () => {
+      state.cameraYaw = 0.72; state.cameraPitch = 0.56; state.zoom = 1.0;
+    });
+    $('btn-auto-rotate').addEventListener('click', (e) => {
+      state.autoRotate = !state.autoRotate;
+      e.currentTarget.classList.toggle('active', state.autoRotate);
+    });
+    $('btn-pump-toggle').addEventListener('click', () => {
+      state.autoMode = false;
+      setPump(!state.pumpOn, '人工点击控制');
+    });
+    $('btn-mode-auto').addEventListener('click', () => {
+      state.autoMode = true;
+      addLog('已切换为自动阈值灌溉模式', 'ok');
+      syncUI();
+    });
+    $('btn-mode-manual').addEventListener('click', () => {
+      state.autoMode = false;
+      addLog('已切换为手动强制控制模式', 'warn');
+      syncUI();
+    });
+    $('cfg-threshold').addEventListener('input', (e) => {
+      state.threshold = Number(e.target.value);
+      syncUI(); drawChart();
+    });
+    $('cfg-speed').addEventListener('input', (e) => {
+      state.simSpeed = Number(e.target.value);
+      syncUI();
+    });
+    $('btn-toggle-rain').addEventListener('click', () => {
+      state.isRaining = !state.isRaining;
+      addLog(state.isRaining ? '检测到降雨事件，已开启雨量补偿与避雨保护' : '降雨结束，恢复常规蒸发监测', state.isRaining ? 'info' : 'ok');
+      syncUI();
+    });
+    $('btn-refill-tank').addEventListener('click', () => {
+      state.waterLevel = 100;
+      addLog('蓄水池已补满至 100%', 'ok');
+      syncUI();
+    });
+    $('btn-dry-test').addEventListener('click', () => {
+      state.soilMoist = Math.max(12, state.threshold - 9);
+      addLog('已触发干旱场景测试，观察自动灌溉联动', 'warn');
+      syncUI();
+    });
+    $('btn-low-tank').addEventListener('click', () => {
+      state.waterLevel = 6;
+      addLog('已模拟低水位告警（6%），触发防干烧保护', 'danger');
+      if (state.pumpOn) setPump(false, '低水位保护');
+      syncUI();
+    });
+
+    // IoT config modal
+    $('btn-open-iot').addEventListener('click', () => $('iot-modal').classList.add('open'));
+    $('btn-close-iot').addEventListener('click', () => $('iot-modal').classList.remove('open'));
+    $('btn-save-iot').addEventListener('click', () => {
+      const url = $('api-url').value.trim();
+      state.apiBase = url;
+      $('conn-badge').textContent = url ? 'LIVE CONFIG · 待连接' : 'SIMULATION · 实时仿真';
+      addLog(url ? `已保存真实后端地址：${url}（当前保持仿真兜底）` : '已切回内置实时仿真模式', 'info');
+      $('iot-modal').classList.remove('open');
+    });
+
+    // Boot
+    addLog('智慧农场物联网数字孪生节点已上线（SIMULATION）', 'ok');
+    addLog('已订阅遥测 sf/esp32-01/sensor · 5 类传感器就绪', 'info');
+    syncUI();
+    drawChart();
+    requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>
