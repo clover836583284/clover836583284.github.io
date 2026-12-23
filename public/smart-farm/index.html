@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/smart-farm/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>智慧农场数字孪生大屏</title>
+    <title>智慧农场物联网数字孪生大屏</title>
     <script type="module" crossorigin src="/smart-farm/assets/index.eeaefe86.js"></script>
     <link rel="stylesheet" href="/smart-farm/assets/index.7b2f5147.css">
   </head>
@@ -14,165 +14,557 @@
      
   
 <style>
-  #iot-fab {
+  :root {
+    --df-bg: rgba(7, 25, 52, 0.78);
+    --df-bg-strong: rgba(5, 19, 41, 0.9);
+    --df-border: rgba(56, 189, 248, 0.36);
+    --df-border-hi: rgba(96, 224, 255, 0.68);
+    --df-cyan: #38bdf8;
+    --df-teal: #2dd4bf;
+    --df-green: #c5ff78;
+    --df-amber: #fbbf24;
+    --df-red: #f87171;
+    --df-text: #eaf6ff;
+    --df-muted: #8cb2d1;
+  }
+
+  /* Push original layer panel slightly left so it doesn't collide with right dashboard */
+  body:not(.df-panels-hidden) .layer-panel,
+  body:not(.df-panels-hidden) .layers-wrap,
+  body:not(.df-panels-hidden) .layer-box,
+  body:not(.df-panels-hidden) .map-layer,
+  body:not(.df-panels-hidden) [class*="layer"] {
+    transition: transform 0.25s ease, right 0.25s ease;
+  }
+
+  /* Top Glowing Title Bar */
+  #df-header {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
-    z-index: 9999;
-    display: inline-flex;
+    top: 0; left: 0; right: 0;
+    height: 62px;
+    z-index: 9500;
+    display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    border: 1px solid rgba(197, 255, 120, 0.72);
-    background: rgba(6, 18, 28, 0.88);
-    backdrop-filter: blur(12px);
-    color: #c5ff78;
-    font: 600 13px/1 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    justify-content: space-between;
+    padding: 0 20px;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(4, 18, 42, 0.94) 0%, rgba(4, 18, 42, 0.58) 72%, rgba(4, 18, 42, 0) 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  #df-header::after {
+    content: "";
+    position: absolute;
+    left: 24px; right: 24px; bottom: 6px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(56,189,248,0.55) 18%, rgba(197,255,120,0.85) 50%, rgba(56,189,248,0.55) 82%, transparent 100%);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+  }
+  #df-header > * { pointer-events: auto; }
+  .df-h-left {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 12px; color: var(--df-muted);
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    min-width: 220px;
+  }
+  .df-h-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    border: 1px solid rgba(56,189,248,0.35);
+    background: rgba(6, 28, 56, 0.72);
+    color: #93e2ff;
+  }
+  .df-h-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--df-green);
+    box-shadow: 0 0 10px var(--df-green);
+    animation: dfPulse 1.8s infinite;
+  }
+  @keyframes dfPulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .df-h-title {
+    text-align: center;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #f0f9ff;
+    text-shadow: 0 0 18px rgba(56, 189, 248, 0.75), 0 2px 6px rgba(0,0,0,0.7);
+    white-space: nowrap;
+  }
+  .df-h-title small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    font-weight: 400;
+    color: #7dd3fc;
+    margin-top: 2px;
+    text-shadow: none;
+  }
+  .df-h-right {
+    display: flex; align-items: center; gap: 8px;
+    justify-content: flex-end;
+    min-width: 220px;
+  }
+  .df-h-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(56,189,248,0.45);
+    background: rgba(7, 29, 60, 0.78);
+    color: #dff4ff;
+    font-size: 12px;
     cursor: pointer;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(197, 255, 120, 0.18);
     transition: all 0.2s ease;
   }
-  #iot-fab:hover { background: #c5ff78; color: #09130a; }
-  #iot-fab .dot { width: 8px; height: 8px; border-radius: 50%; background: #c5ff78; box-shadow: 0 0 10px #c5ff78; }
-  #iot-fab:hover .dot { background: #09130a; box-shadow: none; }
-  #iot-drawer {
+  .df-h-btn:hover { border-color: var(--df-green); color: var(--df-green); }
+
+  /* Side Dashboard Columns */
+  .df-col {
     position: fixed;
-    right: 20px;
-    bottom: 68px;
-    z-index: 9998;
-    width: min(320px, calc(100vw - 32px));
-    max-height: calc(100vh - 96px);
+    top: 66px;
+    bottom: 14px;
+    width: 292px;
+    z-index: 9400;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     overflow-y: auto;
-    padding: 14px 16px;
-    border-radius: 14px;
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    background: rgba(5, 15, 24, 0.90);
-    backdrop-filter: blur(16px);
-    color: #eaf5ff;
-    font: 400 12px/1.5 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    display: none;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(56,189,248,0.3) transparent;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   }
-  #iot-drawer.open { display: block; }
-  .iot-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-  .iot-hd strong { font-size: 13px; color: #c5ff78; }
-  .iot-hd button { background: none; border: 0; color: #9ab2c8; font-size: 16px; cursor: pointer; }
-  .iot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
-  .iot-kpi { padding: 8px 9px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); }
-  .iot-kpi small { display: block; color: #8da6bd; font-size: 10px; }
-  .iot-kpi b { font-size: 16px; font-family: ui-monospace, monospace; color: #7dd3fc; }
-  .iot-kpi.soil b { color: #c5ff78; }
-  .iot-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
-  .iot-pump { margin: 10px 0 8px; padding: 9px 10px; border-radius: 9px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; }
-  .iot-pump.on { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.6); }
-  .iot-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #fff; font-size: 11px; cursor: pointer; }
-  .iot-btn.on { background: #38bdf8; border-color: #38bdf8; color: #05131f; font-weight: 600; }
-  .iot-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
-  .iot-btns button { padding: 6px 8px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); color: #dbeafe; font-size: 11px; cursor: pointer; }
-  .iot-btns button.active { border-color: #c5ff78; color: #c5ff78; background: rgba(197,255,120,0.12); }
-  .iot-slider { font-size: 11px; color: #9ab2c8; margin: 6px 0 8px; }
-  .iot-slider input { width: 100%; accent-color: #c5ff78; }
-  .iot-logs { max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; font: 10px/1.4 ui-monospace, monospace; margin-top: 8px; }
-  .iot-logs div { padding: 4px 6px; border-radius: 4px; background: rgba(255,255,255,0.04); border-left: 2px solid #38bdf8; color: #cfe6fa; }
-  .iot-logs div.warn { border-left-color: #fbbf24; color: #fde68a; }
-  .iot-logs div.danger { border-left-color: #f87171; color: #fecaca; }
-  .iot-logs div.ok { border-left-color: #c5ff78; color: #e2ffb5; }
+  .df-col-left { left: 12px; }
+  .df-col-right { right: 12px; }
+  body.df-panels-hidden .df-col-left { transform: translateX(-110%); opacity: 0; pointer-events: none; }
+  body.df-panels-hidden .df-col-right { transform: translateX(110%); opacity: 0; pointer-events: none; }
+
+  .df-card {
+    position: relative;
+    background: var(--df-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--df-border);
+    border-radius: 4px;
+    padding: 10px 12px 11px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), inset 0 0 22px rgba(14, 116, 184, 0.14);
+    color: var(--df-text);
+  }
+  .df-card::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 14px; height: 2px;
+    background: var(--df-cyan);
+    box-shadow: 0 0 8px var(--df-cyan);
+  }
+  .df-card::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 14px; height: 2px;
+    background: var(--df-green);
+    box-shadow: 0 0 8px var(--df-green);
+  }
+  .df-card-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 0 0 6px 8px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    border-left: 3px solid var(--df-cyan);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #e6f7ff;
+  }
+  .df-card-hd small {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--df-muted);
+    font-family: ui-monospace, monospace;
+  }
+
+  /* Overview Donut + KPI List */
+  .df-overview {
+    display: grid;
+    grid-template-columns: 98px 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .df-kpi-list { display: flex; flex-direction: column; gap: 6px; }
+  .df-kpi-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 8px;
+    background: linear-gradient(90deg, rgba(56,189,248,0.14) 0%, rgba(56,189,248,0.03) 100%);
+    border-left: 2px solid var(--df-cyan);
+    font-size: 11px;
+  }
+  .df-kpi-row.soil { border-left-color: var(--df-green); }
+  .df-kpi-row.temp { border-left-color: var(--df-amber); }
+  .df-kpi-row span { color: #b8d7f0; }
+  .df-kpi-row b { font-size: 14px; font-family: ui-monospace, monospace; color: #fff; }
+  .df-kpi-row.soil b { color: var(--df-green); }
+
+  .df-chart { width: 100%; height: 116px; display: block; }
+  .df-legend {
+    display: flex; gap: 12px; font-size: 10px; color: var(--df-muted);
+    margin-top: 4px; justify-content: flex-end;
+  }
+  .df-legend i {
+    display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+    margin-right: 4px; vertical-align: middle;
+  }
+
+  /* Right panel controls */
+  .df-pump {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; border-radius: 4px;
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.28);
+    margin-top: 8px;
+  }
+  .df-pump.on {
+    background: rgba(14,165,233,0.22);
+    border-color: #38bdf8;
+    box-shadow: inset 0 0 16px rgba(56,189,248,0.22);
+  }
+  .df-pump strong { display: block; font-size: 12px; }
+  .df-pump small { display: block; font-size: 10px; color: var(--df-muted); margin-top: 1px; }
+  .df-switch {
+    padding: 5px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.08);
+    color: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .df-switch.on { background: var(--df-cyan); border-color: var(--df-cyan); color: #041322; }
+  .df-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 6px; }
+  .df-seg button, .df-mini button {
+    padding: 5px 6px; border-radius: 4px; font-size: 11px; cursor: pointer;
+    border: 1px solid rgba(56,189,248,0.24);
+    background: rgba(255,255,255,0.04);
+    color: #cde7ff;
+  }
+  .df-seg button.active, .df-mini button.active {
+    border-color: var(--df-green);
+    background: rgba(197,255,120,0.16);
+    color: var(--df-green);
+    font-weight: 600;
+  }
+  .df-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
+  .df-slider { font-size: 11px; color: var(--df-muted); margin-top: 5px; }
+  .df-slider input { width: 100%; accent-color: var(--df-green); cursor: pointer; }
+
+  /* Alerts with triangles (matches reference screenshot!) */
+  .df-alerts {
+    display: flex; flex-direction: column; gap: 6px;
+    max-height: 158px; overflow-y: auto;
+  }
+  .df-alert {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 7px;
+    align-items: start;
+    padding: 6px 8px;
+    border-radius: 3px;
+    background: rgba(248, 113, 113, 0.08);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .df-alert.ok { background: rgba(197,255,120,0.06); border-color: rgba(197,255,120,0.24); }
+  .df-alert.info { background: rgba(56,189,248,0.07); border-color: rgba(56,189,248,0.26); }
+  .df-alert.warn { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.28); }
+  .df-alert-ico { font-size: 13px; line-height: 1.3; text-align: center; }
+  .df-alert-body b { display: block; color: #f1f8ff; font-weight: 500; font-size: 11px; }
+  .df-alert-body time { color: var(--df-muted); font-size: 10px; font-family: ui-monospace, monospace; }
+
+  @media (max-width: 1120px) {
+    .df-col { width: 244px; }
+    .df-h-left { display: none; }
+  }
+  @media (max-width: 820px) {
+    .df-col { display: none; }
+    body.df-mobile-open .df-col-left { display: flex; }
+  }
 </style>
-<button id="iot-fab" type="button"><span class="dot"></span><span>物联网灌溉控制</span></button>
-<aside id="iot-drawer" aria-label="物联网实时监测与灌溉控制">
-  <div class="iot-hd"><strong>ESP32 物联网监测与控制</strong><button id="iot-close" type="button" aria-label="关闭">×</button></div>
-  <div class="iot-grid">
-    <div class="iot-kpi"><small>空气温度 · DHT22</small><b id="i-at">26.4°C</b></div>
-    <div class="iot-kpi"><small>空气湿度 · DHT22</small><b id="i-ah">61%</b></div>
-    <div class="iot-kpi soil"><small>土壤湿度 · GPIO35</small><b id="i-sm">42%</b></div>
-    <div class="iot-kpi"><small>土壤温度 · DS18B20</small><b id="i-st">21.8°C</b></div>
+
+<header id="df-header">
+  <div class="df-h-left">
+    <span class="df-h-pill"><span class="df-h-dot"></span><span>ESP32-01 在线</span></span>
+    <span id="df-clock">--:--:--</span>
   </div>
-  <div class="iot-row"><span>蓄水池水位（GPIO34）</span><b id="i-wl" style="color:#7dd3fc">78%</b></div>
-  <div class="iot-row"><span>雨量检测（GPIO18）</span><b id="i-rn" style="color:#c5ff78">晴朗 · 无雨</b></div>
-  <div class="iot-pump" id="i-pbox">
-    <div><strong id="i-pt">水泵已关闭</strong><div style="font-size:10px;color:#8da6bd" id="i-ps">Relay · GPIO17 待机</div></div>
-    <button class="iot-btn" id="i-pbtn" type="button">开启水泵</button>
+  <div class="df-h-title">
+    智慧农场物联网数字孪生大屏
+    <small>SMART FARM IOT DIGITAL TWIN PLATFORM</small>
   </div>
-  <div class="iot-btns">
-    <button id="i-auto" class="active" type="button">自动阈值控制</button>
-    <button id="i-manual" type="button">手动强制控制</button>
+  <div class="df-h-right">
+    <button class="df-h-btn" id="df-toggle-panels" type="button">收起两侧看板</button>
   </div>
-  <div class="iot-slider">
-    <div style="display:flex;justify-content:space-between"><span>自动灌溉阈值</span><b id="i-th-v">35%</b></div>
-    <input id="i-th" type="range" min="20" max="65" value="35" />
-  </div>
-  <div class="iot-btns">
-    <button id="i-rain" type="button">🌧 模拟降雨</button>
-    <button id="i-dry" type="button">☀ 模拟干旱</button>
-    <button id="i-refill" type="button">💧 补满水池</button>
-    <button id="i-low" type="button">⚠ 低水位保护</button>
-  </div>
-  <div class="iot-logs" id="i-logs"></div>
+</header>
+
+<!-- Left Dashboard -->
+<aside class="df-col df-col-left" aria-label="农业基础数据看板">
+  <section class="df-card">
+    <div class="df-card-hd"><span>农业基础数据 · 基地概况</span><small>DHT22 / GPIO35</small></div>
+    <div class="df-overview">
+      <canvas id="df-donut-left" width="98" height="98"></canvas>
+      <div class="df-kpi-list">
+        <div class="df-kpi-row"><span>空气温度</span><b id="df-at">26.4°C</b></div>
+        <div class="df-kpi-row"><span>空气湿度</span><b id="df-ah">61%</b></div>
+        <div class="df-kpi-row soil"><span>土壤湿度</span><b id="df-sm">42%</b></div>
+        <div class="df-kpi-row temp"><span>土壤温度</span><b id="df-st">21.8°C</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="df-card">
+    <div class="df-card-hd"><span>运营与环境趋势监测</span><small>实时 30 点采样</small></div>
+    <canvas id="df-line-chart" class="df-chart" width="268" height="116"></canvas>
+    <div class="df-legend">
+      <span><i style="background:#c5ff78"></i>土壤湿度(%)</span>
+      <span><i style="background:#38bdf8"></i>空气温度(°C)</span>
+    </div>
+  </section>
+
+  <section class="df-card">
+    <div class="df-card-hd"><span>各区灌溉与湿度统计</span><small>1# - 6# 地块</small></div>
+    <canvas id="df-bar-chart" class="df-chart" width="268" height="116"></canvas>
+    <div class="df-legend">
+      <span><i style="background:#38bdf8"></i>灌溉用水(L)</span>
+      <span><i style="background:#2dd4bf"></i>当前湿度(%)</span>
+    </div>
+  </section>
 </aside>
+
+<!-- Right Dashboard -->
+<aside class="df-col df-col-right" aria-label="灌溉控制与预警看板">
+  <section class="df-card">
+    <div class="df-card-hd"><span>蓄水池与设备总览</span><small>GPIO34 / GPIO18</small></div>
+    <div class="df-overview">
+      <canvas id="df-donut-right" width="98" height="98"></canvas>
+      <div class="df-kpi-list">
+        <div class="df-kpi-row"><span>蓄水池水位</span><b id="df-wl">78%</b></div>
+        <div class="df-kpi-row soil"><span>雨量状态</span><b id="df-rain">晴朗</b></div>
+        <div class="df-kpi-row"><span>在线设备</span><b>6 / 6</b></div>
+        <div class="df-kpi-row temp"><span>通信链路</span><b>24ms</b></div>
+      </div>
+    </div>
+    <div class="df-pump" id="df-pump-box">
+      <div>
+        <strong id="df-pump-title">水泵已关闭</strong>
+        <small id="df-pump-sub">Relay · GPIO17 待机监测中</small>
+      </div>
+      <button class="df-switch" id="df-pump-btn" type="button">开启水泵</button>
+    </div>
+  </section>
+
+  <section class="df-card">
+    <div class="df-card-hd"><span>智能灌溉策略控制</span><small>AUTO / MANUAL</small></div>
+    <div class="df-seg">
+      <button id="df-auto" class="active" type="button">自动阈值控制</button>
+      <button id="df-manual" type="button">手动强制控制</button>
+    </div>
+    <div class="df-slider">
+      <div style="display:flex;justify-content:space-between"><span>自动灌溉启动阈值</span><b id="df-th-v" style="color:#c5ff78">35%</b></div>
+      <input id="df-th" type="range" min="20" max="65" value="35" />
+    </div>
+    <div class="df-mini">
+      <button id="df-btn-rain" type="button">🌧 模拟降雨</button>
+      <button id="df-btn-dry" type="button">☀ 模拟干旱</button>
+      <button id="df-btn-refill" type="button">💧 补满水池</button>
+      <button id="df-btn-low" type="button">⚠ 低水位保护</button>
+    </div>
+  </section>
+
+  <section class="df-card" style="flex:1;min-height:140px">
+    <div class="df-card-hd"><span>实时告警与运行日志</span><small>sf/devices/relay</small></div>
+    <div class="df-alerts" id="df-alerts"></div>
+  </section>
+</aside>
+
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
-  const s = { at:26.4, ah:61, sm:42, st:21.8, wl:78, rain:false, pump:false, auto:true, th:35 };
-  function log(msg, lv='') {
+  const s = {
+    at: 26.4, ah: 61, sm: 42, st: 21.8, wl: 78,
+    rain: false, pump: false, auto: true, th: 35,
+    histSoil: Array.from({length: 30}, (_, i) => 42 + Math.sin(i * 0.35) * 4),
+    histTemp: Array.from({length: 30}, (_, i) => 26 + Math.cos(i * 0.28) * 1.4),
+    zones: [
+      { n: '1#', water: 48, moist: 44 },
+      { n: '2#', water: 62, moist: 56 },
+      { n: '3#', water: 35, moist: 38 },
+      { n: '4#', water: 70, moist: 62 },
+      { n: '5#', water: 52, moist: 49 },
+      { n: '6#', water: 40, moist: 42 },
+    ],
+  };
+
+  function addAlert(msg, lv = 'info') {
+    const ico = lv === 'danger' ? '🔺' : lv === 'warn' ? '⚠️' : lv === 'ok' ? '✅' : 'ℹ️';
     const d = document.createElement('div');
-    d.className = lv;
-    d.textContent = new Date().toTimeString().slice(0,8) + ' ' + msg;
-    $('i-logs').prepend(d);
-    while ($('i-logs').children.length > 18) $('i-logs').lastChild.remove();
+    d.className = 'df-alert ' + lv;
+    d.innerHTML = '<span class="df-alert-ico">' + ico + '</span><div class="df-alert-body"><b>' + msg + '</b><time>' + new Date().toLocaleTimeString('zh-CN', {hour12:false}) + '</time></div>';
+    $('df-alerts').prepend(d);
+    while ($('df-alerts').children.length > 16) $('df-alerts').lastChild.remove();
   }
+
+  function drawDonut(canvasId, value, total, color, label, sub) {
+    const c = $(canvasId); if (!c) return;
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height, cx = w/2, cy = h/2, r = 38;
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = 'rgba(56,189,248,0.16)';
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    const frac = Math.max(0.02, Math.min(1, value / total));
+    ctx.strokeStyle = color;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI/2, -Math.PI/2 + frac * Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 18px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, cx, cy + 4);
+    ctx.fillStyle = '#8cb2d1';
+    ctx.font = '10px -apple-system, sans-serif';
+    ctx.fillText(sub, cx, cy + 19);
+  }
+
+  function drawLine() {
+    const c = $('df-line-chart'); if (!c) return;
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(56,189,248,0.12)';
+    ctx.lineWidth = 1;
+    for (let i = 1; i <= 3; i++) {
+      const y = (h / 4) * i;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    const ty = h - (s.th / 100) * (h - 16) - 8;
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle = 'rgba(251,191,36,0.6)';
+    ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(w, ty); ctx.stroke(); ctx.restore();
+
+    function plot(arr, max, color, fill) {
+      ctx.beginPath();
+      arr.forEach((v, i) => {
+        const x = (i / (arr.length - 1)) * w;
+        const y = h - (Math.max(0, Math.min(max, v)) / max) * (h - 16) - 8;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+    }
+    plot(s.histSoil, 100, '#c5ff78', 'rgba(197,255,120,0.13)');
+    plot(s.histTemp, 45, '#38bdf8', 'rgba(56,189,248,0.12)');
+  }
+
+  function drawBars() {
+    const c = $('df-bar-chart'); if (!c) return;
+    const ctx = c.getContext('2d');
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = 'rgba(56,189,248,0.12)';
+    for (let i = 1; i <= 3; i++) {
+      const y = ((h - 18) / 4) * i;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    const slot = w / s.zones.length;
+    s.zones.forEach((z, idx) => {
+      const bx = idx * slot + 10;
+      const bw = 10;
+      const wh = (Math.min(100, z.water) / 100) * (h - 28);
+      const mh = (Math.min(100, z.moist) / 100) * (h - 28);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(bx, h - 18 - wh, bw, wh);
+      ctx.fillStyle = '#2dd4bf';
+      ctx.fillRect(bx + bw + 3, h - 18 - mh, bw, mh);
+      ctx.fillStyle = '#9ac4e6';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(z.n, bx + bw + 1, h - 4);
+    });
+  }
+
   function setPump(on, reason) {
-    if (on && s.wl <= 8) { log('低水位(≤8%)防干烧保护，拒绝启动', 'danger'); s.pump = false; render(); return; }
+    if (on && s.wl <= 8) {
+      addAlert('蓄水池低水位(≤8%)防干烧保护，拒绝启动水泵', 'danger');
+      s.pump = false; render(); return;
+    }
     if (s.pump === on) return;
     s.pump = on;
-    log((on ? '继电器吸合 · 水泵开启' : '继电器断开 · 水泵停止') + ' (' + reason + ')', on ? '' : 'ok');
+    addAlert((on ? '继电器吸合 · 水泵开启' : '继电器断开 · 水泵停止') + '（' + reason + '）', on ? 'info' : 'ok');
     render();
   }
+
   function render() {
-    $('i-at').textContent = s.at.toFixed(1) + '°C';
-    $('i-ah').textContent = Math.round(s.ah) + '%';
-    $('i-sm').textContent = Math.round(s.sm) + '%';
-    $('i-st').textContent = s.st.toFixed(1) + '°C';
-    $('i-wl').textContent = Math.round(s.wl) + '%';
-    $('i-rn').textContent = s.rain ? '降雨中 · 自动避雨' : '晴朗 · 无雨';
-    $('i-rn').style.color = s.rain ? '#7dd3fc' : '#c5ff78';
-    $('i-wl').style.color = s.wl <= 15 ? '#f87171' : '#7dd3fc';
-    $('i-pbox').className = 'iot-pump' + (s.pump ? ' on' : '');
-    $('i-pbtn').className = 'iot-btn' + (s.pump ? ' on' : '');
-    $('i-pbtn').textContent = s.pump ? '关闭水泵' : '开启水泵';
-    $('i-pt').textContent = s.pump ? '水泵运行中 · 灌溉作业' : '水泵已关闭';
-    $('i-ps').textContent = s.auto ? ('自动监测 · 低于 ' + s.th + '% 启动') : '手动强制控制模式';
-    $('i-auto').classList.toggle('active', s.auto);
-    $('i-manual').classList.toggle('active', !s.auto);
-    $('i-rain').classList.toggle('active', s.rain);
-    $('i-th-v').textContent = s.th + '%';
+    $('df-at').textContent = s.at.toFixed(1) + '°C';
+    $('df-ah').textContent = Math.round(s.ah) + '%';
+    $('df-sm').textContent = Math.round(s.sm) + '%';
+    $('df-st').textContent = s.st.toFixed(1) + '°C';
+    $('df-wl').textContent = Math.round(s.wl) + '%';
+    $('df-wl').style.color = s.wl <= 15 ? '#f87171' : '#7dd3fc';
+    $('df-rain').textContent = s.rain ? '降雨中' : '晴朗';
+    $('df-rain').style.color = s.rain ? '#7dd3fc' : '#c5ff78';
+    $('df-pump-box').className = 'df-pump' + (s.pump ? ' on' : '');
+    $('df-pump-btn').className = 'df-switch' + (s.pump ? ' on' : '');
+    $('df-pump-btn').textContent = s.pump ? '关闭水泵' : '开启水泵';
+    $('df-pump-title').textContent = s.pump ? '水泵运行中 · 喷灌作业' : '水泵已关闭';
+    $('df-pump-sub').textContent = s.auto ? ('自动监测 · 低于 ' + s.th + '% 启动') : '当前为手动强制控制';
+    $('df-auto').classList.toggle('active', s.auto);
+    $('df-manual').classList.toggle('active', !s.auto);
+    $('df-btn-rain').classList.toggle('active', s.rain);
+    $('df-th-v').textContent = s.th + '%';
+
+    drawDonut('df-donut-left', s.sm, 100, s.sm < s.th ? '#f87171' : '#c5ff78', Math.round(s.sm) + '%', '土壤湿度');
+    drawDonut('df-donut-right', s.wl, 100, s.wl <= 15 ? '#f87171' : '#38bdf8', Math.round(s.wl) + '%', '蓄水池水位');
+    drawLine();
+    drawBars();
   }
+
+  // Push any built-in layer controls inward from the right dashboard edge
+  function tickClock() {
+    $('df-clock').textContent = new Date().toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-');
+  }
+  setInterval(tickClock, 1000); tickClock();
+
   setInterval(() => {
-    s.at = Math.max(12, Math.min(40, s.at + (Math.sin(Date.now()*0.0003)*0.1 + (s.rain ? -0.18 : 0.04))));
+    s.at = Math.max(12, Math.min(40, s.at + (Math.sin(Date.now() * 0.0003) * 0.1 + (s.rain ? -0.18 : 0.04))));
     s.ah = Math.max(30, Math.min(95, s.ah + (s.rain ? 1.1 : -0.15) + (s.pump ? 0.35 : 0)));
     s.st += (s.at - 4.3 - s.st) * 0.1;
     s.sm = Math.max(5, Math.min(95, s.sm - 0.35 + (s.rain ? 1.6 : 0) + (s.pump ? 2.4 : 0)));
-    if (s.pump) s.wl = Math.max(0, s.wl - 0.9);
-    if (s.rain) s.wl = Math.min(100, s.wl + 0.7);
-    if (s.pump && s.wl <= 8) setPump(false, '低水位防干烧');
-    if (s.auto) {
-      if (s.rain && s.pump) setPump(false, '降雨自动暂停');
-      else if (!s.rain && !s.pump && s.sm < s.th && s.wl > 12) setPump(true, '低于阈值' + s.th + '%');
-      else if (s.pump && s.sm >= s.th + 14) setPump(false, '达到目标湿度');
+    if (s.pump) {
+      s.wl = Math.max(0, s.wl - 0.85);
+      s.zones.forEach((z) => { z.water = Math.min(100, z.water + 1.2); z.moist = Math.min(95, z.moist + 1.8); });
+    } else {
+      s.zones.forEach((z) => { z.moist = Math.max(12, z.moist - 0.25 + (s.rain ? 1.2 : 0)); });
     }
+    if (s.rain) s.wl = Math.min(100, s.wl + 0.7);
+    if (s.pump && s.wl <= 8) setPump(false, '低水位防干烧保护');
+    if (s.auto) {
+      if (s.rain && s.pump) setPump(false, '检测到降雨自动暂停');
+      else if (!s.rain && !s.pump && s.sm < s.th && s.wl > 12) setPump(true, '低于阈值 ' + s.th + '%');
+      else if (s.pump && s.sm >= s.th + 14) setPump(false, '已达目标湿度停机');
+    }
+    s.histSoil.push(s.sm); s.histSoil.shift();
+    s.histTemp.push(s.at); s.histTemp.shift();
     render();
-  }, 800);
-  $('iot-fab').onclick = () => $('iot-drawer').classList.toggle('open');
-  $('iot-close').onclick = () => $('iot-drawer').classList.remove('open');
-  $('i-pbtn').onclick = () => { s.auto = false; setPump(!s.pump, '人工控制'); };
-  $('i-auto').onclick = () => { s.auto = true; log('切换至自动阈值模式', 'ok'); render(); };
-  $('i-manual').onclick = () => { s.auto = false; log('切换至手动强制模式', 'warn'); render(); };
-  $('i-th').oninput = (e) => { s.th = Number(e.target.value); render(); };
-  $('i-rain').onclick = () => { s.rain = !s.rain; log(s.rain ? '检测到降雨 · 避雨保护' : '降雨结束', s.rain ? '' : 'ok'); render(); };
-  $('i-dry').onclick = () => { s.sm = Math.max(12, s.th - 8); log('已模拟干旱测试', 'warn'); render(); };
-  $('i-refill').onclick = () => { s.wl = 100; log('蓄水池已补满至 100%', 'ok'); render(); };
-  $('i-low').onclick = () => { s.wl = 6; log('已触发低水位告警(6%)', 'danger'); if (s.pump) setPump(false, '低水位保护'); render(); };
-  log('已接入 sf/esp32-01/sensor（仿真模式）', 'ok');
+  }, 850);
+
+  $('df-toggle-panels').onclick = () => {
+    const hidden = document.body.classList.toggle('df-panels-hidden');
+    $('df-toggle-panels').textContent = hidden ? '展开两侧看板' : '收起两侧看板';
+  };
+  $('df-pump-btn').onclick = () => { s.auto = false; setPump(!s.pump, '人工点击控制'); };
+  $('df-auto').onclick = () => { s.auto = true; addAlert('已切换为自动阈值控制模式', 'ok'); render(); };
+  $('df-manual').onclick = () => { s.auto = false; addAlert('已切换为手动强制控制模式', 'warn'); render(); };
+  $('df-th').oninput = (e) => { s.th = Number(e.target.value); render(); };
+  $('df-btn-rain').onclick = () => { s.rain = !s.rain; addAlert(s.rain ? '检测到降雨事件，自动开启避雨保护' : '降雨结束，恢复常规监测', s.rain ? 'info' : 'ok'); render(); };
+  $('df-btn-dry').onclick = () => { s.sm = Math.max(12, s.th - 9); addAlert('已模拟干旱测试，土壤湿度跌破阈值', 'warn'); render(); };
+  $('df-btn-refill').onclick = () => { s.wl = 100; addAlert('蓄水池已补满至 100%', 'ok'); render(); };
+  $('df-btn-low').onclick = () => { s.wl = 6; addAlert('告警：蓄水池水位低于安全线(6%)', 'danger'); if (s.pump) setPump(false, '低水位防干烧'); render(); };
+
+  addAlert('数字孪生农场节点已上线，6 路传感器正常', 'ok');
+  addAlert('已订阅遥测 sf/esp32-01/sensor', 'info');
+  addAlert('示例提示：2#地块湿度接近警戒值，建议关注', 'warn');
   render();
 })();
 </script>
