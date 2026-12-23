@@ -53,7 +53,7 @@ export async function build({ assets = true } = {}) {
   for (const file of await filesIn(output)) {
     if (file.endsWith(".html")) {
       const route = "/" + path.relative(output, file).split(path.sep).join("/");
-      if (!routes.has(route)) {
+      if (!routes.has(route) && !route.startsWith("/mechlab/")) {
         const { unlink } = await import("node:fs/promises");
         await unlink(file);
       }
