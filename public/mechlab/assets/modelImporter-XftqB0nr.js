@@ -1,4 +1,4 @@
-import{M as un,P as Na,E as Nr,h as La,b as Pa,v as Oa}from"./index-DVEmCJBW.js";/*! MechLab (mech-particle-lab) | Copyright (c) 2026 zxy041013 | https://github.com/zxy041013/mech-particle-lab | AGPL-3.0-or-later *//**
+import{M as un,P as Na,E as Nr,h as La,b as Pa,v as Oa}from"./index-BPEy8qv4.js";/*! MechLab (mech-particle-lab) | Copyright (c) 2026 zxy041013 | https://github.com/zxy041013/mech-particle-lab | AGPL-3.0-or-later *//**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
