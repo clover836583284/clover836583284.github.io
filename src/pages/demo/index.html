@@ -204,10 +204,10 @@
     <p class="claier-kicker">INTERACTIVE DEMO / 01</p>
     <h1 id="demo-title">
       交互项目 Demo
-      <span>MechLab · 机械专业 3D 手势粒子实验室</span>
+      <span>机械专业 3D 手势粒子实验室</span>
     </h1>
     <p class="claier-demo-lead">
-      纯前端 <strong>WebGL2 Transform Feedback</strong> 实时驱动 20 万粒子 GPU 物理仿真，结合本地离线 <strong>MediaPipe 21 关键点手势追踪</strong>，支持行星齿轮减速器、四缸往复式内燃机与六轴工业机械臂的运动学联动、爆炸视图及 X/Y/Z 全息 CT 动态剖切。零外部 CDN、零云端上传，可在浏览器中直接交互体验。
+      实时驱动 20 万粒子 GPU 物理仿真，结合本地离线 <strong>MediaPipe 21 关键点手势追踪</strong>，支持行星齿轮减速器、四缸往复式内燃机与六轴工业机械臂的运动学联动、爆炸视图及 X/Y/Z 全息 CT 动态剖切。零外部 CDN、零云端上传，可在浏览器中直接交互体验。
     </p>
     <div class="claier-demo-tech-tags">
       <span>WebGL2 Transform Feedback</span>
@@ -222,26 +222,25 @@
     <div class="claier-demo-toolbar">
       <div class="claier-demo-status">
         <span class="claier-demo-dot" aria-hidden="true"></span>
-        <span>LIVE · zxy041013.github.io/mech-particle-lab</span>
+        <span>LIVE · 3D 手势粒子交互实验室</span>
       </div>
       <div class="claier-demo-actions">
         <button class="claier-demo-btn" id="mechlab-reload-btn" type="button" onclick="const f=document.getElementById('mechlab-frame');if(f){f.src=f.src;}">↻ 重新加载</button>
-        <a class="claier-demo-btn claier-demo-btn-primary" href="https://zxy041013.github.io/mech-particle-lab/" rel="noopener noreferrer" target="_blank">新窗口全屏体验 ↗</a>
+        <a class="claier-demo-btn claier-demo-btn-primary" href="/mechlab/" rel="noopener noreferrer" target="_blank">新窗口全屏体验 ↗</a>
       </div>
     </div>
     <div class="claier-demo-viewport" data-lenis-prevent="">
       <iframe
         id="mechlab-frame"
-        src="https://zxy041013.github.io/mech-particle-lab/"
-        title="MechLab · 机械专业 3D 手势粒子实验室"
-        allow="camera https://zxy041013.github.io; fullscreen https://zxy041013.github.io; autoplay https://zxy041013.github.io"
+        src="/mechlab/"
+        title="机械专业 3D 手势粒子实验室"
+        allow="camera; fullscreen; autoplay"
         allowfullscreen
         loading="eager"
-        referrerpolicy="strict-origin-when-cross-origin"
       ></iframe>
     </div>
     <div class="claier-demo-tip">
-      <span>提示：点击画面内右上角「<strong>开启摄像头</strong>」（或点击画面后按 <code>C</code> 键），在浏览器弹窗中允许摄像头权限即可在本页面内直接隔空手势操控；若系统拦截嵌套授权，也可点击「新窗口全屏体验」。</span>
+      <span>提示：点击画面内右上角「<strong>开启手势</strong>」（或点击画面后按 <code>C</code> 键），在浏览器弹窗中允许摄像头权限即可在本页面内直接隔空手势操控。</span>
       <span>快捷键：<code>C</code> 摄像头 · <code>X</code> CT 剖切 · <code>V</code> 切换画质 · <code>A/D</code> 旋转</span>
     </div>
   </section>
